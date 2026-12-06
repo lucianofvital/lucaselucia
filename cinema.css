@@ -54,3 +54,16 @@
 @media (max-width:660px){.hero{min-height:calc(100svh - 64px);padding-bottom:2.55rem}.hero-frame{inset:2.5% 3.4%}.hero h1 .hero-line{display:inline-block;padding-right:.03em}.hero-copy h1{font-size:clamp(3.35rem,14.3vw,5.4rem);line-height:1}.sound{right:6%;top:4.5%}.hero-photo img{object-position:center 28%}.interlude figcaption{text-align:left;justify-items:start;align-self:end;padding-bottom:2.5rem}.interlude::before{background:linear-gradient(0deg,#21150bd4,transparent 78%)}.event-side .count-panel{margin-inline:4%}}
 @media (prefers-reduced-motion:reduce){.sound button[aria-pressed=true] .sound-bars b{animation:none!important}.page-progress{display:none}}
 .timeline .rail-scrub ol::after{content:'';flex:0 0 max(0px,calc(38% - clamp(13px,3vw,34px)))}
+
+/* The original photograph sits over the sea and the small detail, like prints on a table. */
+.memory{min-height:min(78svh,760px);display:grid;place-items:center}
+.memory::before{background:linear-gradient(90deg,#261914f0 4%,#2c1d16bf 46%,#281a0d30 100%),linear-gradient(0deg,#24160f96,transparent 80%)}
+.memory-composition{width:min(1280px,87%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;position:relative;padding:75px 0}
+.memory-words{z-index:2}.memory-words h2{margin:0 0 .23em;font-size:clamp(3rem,8vw,8rem);line-height:.86;text-wrap:balance}
+.memory-heading span,.memory-heading i{display:block}.memory-heading i{color:#ffd8b5}
+.memory-words p{font:600 clamp(1.2rem,2.15vw,1.75rem)/1.21 var(--verse);max-width:30ch}
+.memory-print{position:relative;z-index:1;align-self:center;width:min(94%,490px);background:#eee3ce;color:#3b2b22;padding:clamp(9px,1.1vw,18px);transform:rotate(-3deg);box-shadow:0 21px 55px #1e100bc0}
+.memory .memory-print img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
+.memory .memory-print figcaption{display:block;padding:.7rem .15rem .2rem;text-align:left;font:italic 600 clamp(1rem,1.65vw,1.4rem)/1 var(--verse)}
+.memory .memory-detail{position:absolute;inset:auto -2% 1% auto;z-index:2;width:24%;height:auto;aspect-ratio:1.45;object-fit:cover;border:6px solid #e5c8a4;box-shadow:1px 8px 22px #20140e8c;transform:rotate(4deg);pointer-events:none}
+@media(max-width:760px){.memory{min-height:auto}.memory-composition{width:min(86%,500px);display:grid;grid-template-columns:1fr;gap:1.8rem;padding:4.1rem 0 5rem}.memory .memory-words h2{font-size:clamp(3.3rem,13.4vw,6.6rem)}.memory .memory-print{width:86%;margin-left:1.4%}.memory .memory-detail{width:34%;right:-3%;bottom:7%}.memory::before{background:linear-gradient(180deg,#251710dd 0%,#3b281cc9 42%,#24160f90 100%)}}

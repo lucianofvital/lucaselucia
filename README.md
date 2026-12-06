@@ -54,3 +54,7 @@ A trilha instrumental **Uma história a dois** foi composta e sintetizada para e
 - [CodePen do GreenSock](https://codepen.io/GreenSock/pen/WNjaxKp) — referência de rolagem vertical com sequência horizontal.
 - [GSAP no GitHub](https://github.com/greensock/GSAP) — biblioteca de animação já usada no projeto.
 - [Adovasio](https://www.awwwards.com/sites/adovasio) — referência visual de ritmo e fotografia editorial.
+
+### Montagem afetiva
+
+A sequência **Mais um pouquinho** usa a montagem em atos de [Afrologia](https://github.com/lucianofvital/afrologia/blob/main/script.js) como referência para montar e assentar a frase pela rolagem. O uso de máscaras e planos com velocidades diferentes dialoga com [o portfólio de Luciano](https://github.com/lucianofvital/lucianofvital/blob/main/js/motion.js). O retrato central vem das fotos originais do casal. A praia e o detalhe das mãos fazem parte do ensaio conceitual.

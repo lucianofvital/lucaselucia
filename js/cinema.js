@@ -43,18 +43,36 @@ export function mountCinema({ rail, list, progress, envelope, timelineIndex, cha
     gsap.fromTo('.page-progress',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
     for (const [target, trigger, travel, scale] of [
       ['.hero-photo','.hero',10,1.01],
-      ['.interlude > img','.interlude',13,1.24],
       ['.farewell > img','.farewell',-10,1.21]
     ]) {
       gsap.fromTo(target,{yPercent:-travel/2,scale},{yPercent:travel/2,scale,ease:'none',scrollTrigger:{trigger,start:'top bottom',end:'bottom top',scrub:true}});
     }
     gsap.fromTo('.collage figure:first-child',{clipPath:'inset(28% 10% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.collage',start:'top 96%',end:'top 46%',scrub:true}});
     gsap.fromTo('.collage figure:nth-child(2)',{y:65,rotation:13},{y:-20,rotation:4,ease:'none',scrollTrigger:{trigger:'.collage',start:'top bottom',end:'bottom 35%',scrub:true}});
-    gsap.fromTo('.interlude figcaption',{y:34},{y:-34,ease:'none',scrollTrigger:{trigger:'.interlude',start:'top bottom',end:'bottom top',scrub:true}});
+    const passing = trigger => ({trigger,start:'top bottom',end:'bottom top',scrub:.6});
+    gsap.fromTo('.hero-frame',{y:0},{y:28,scrollTrigger:passing('.hero'),ease:'none'});
+    gsap.fromTo('.farewell > div',{y:38},{y:-20,scrollTrigger:passing('.farewell'),ease:'none'});
+    gsap.fromTo('.memory-landscape',{scale:1.16,yPercent:-6},{scale:1.25,yPercent:6,scrollTrigger:passing('.memory'),ease:'none'});
+    gsap.fromTo('.memory-detail',{yPercent:39,rotation:8},{yPercent:-38,rotation:2,scrollTrigger:passing('.memory'),ease:'none'});
     gsap.from('.event-side > img',{clipPath:'inset(14% 0 14% 0)',delay:.08,duration:1.02,scrollTrigger:{trigger:'.event-side',start:'top 86%'}});
     gsap.utils.toArray('.gallery-grid button img').forEach((image,index) => {
       gsap.from(image,{clipPath:index%2 ? 'inset(0% 0% 16% 9%)':'inset(15% 9% 0% 0%)',duration:.95,ease:'power2.out',scrollTrigger:{trigger:image,start:'top 92%'}});
     });
+  });
+  media.add('(max-width: 979px) and ' + motionQuery, () => {
+    gsap.fromTo('.memory-print',{y:32,rotation:-8},{y:-12,rotation:-3,ease:'none',
+      scrollTrigger:{trigger:'.memory-print',start:'top 96%',end:'bottom 47%',scrub:.45}});
+  });
+  media.add('(min-width: 980px) and (min-height: 710px) and ' + motionQuery, () => {
+    gsap.timeline({
+      defaults:{ease:'none'},
+      scrollTrigger:{trigger:'.memory',start:'top 68px',end:'+=71%',pin:true,scrub:.65}
+    })
+      .fromTo('.memory-heading > *',{xPercent:index=>index ? 13 : -12},{xPercent:0,stagger:.12,duration:.42},0)
+      .fromTo('.memory-print',{xPercent:13,yPercent:15,rotation:-9,clipPath:'inset(0% 0% 25% 0%)'},
+        {xPercent:0,yPercent:0,rotation:-3,clipPath:'inset(0% 0% 0% 0%)',duration:.6},.08)
+      .to('.memory-words',{y:-17,duration:.3},.72)
+      .to('.memory-print',{scale:1.04,duration:.3},.72);
   });
   media.add('(min-width: 980px) and (min-height: 710px) and ' + motionQuery, () => {
     const chapter = $('.timeline');
