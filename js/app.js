@@ -1,12 +1,10 @@
+import { connectEventLinks, setupInstall } from './integrations.js';
+import { mountStory } from './story.js';
 import { playCover, mountCinema } from './cinema.js';
 import { event } from './config.js';
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stored = {
-  get(key) { try { return sessionStorage.getItem(key); } catch { return null; } },
-  set(key) { try { sessionStorage.setItem(key, '1'); } catch {} }
-};
 for (const group of ['date','city','venue','attire','deadline']) {
   all('[data-' + group + ']').forEach(node => {
     node.textContent = event[group === 'date' ? 'dateText' : group];
@@ -15,17 +13,8 @@ for (const group of ['date','city','venue','attire','deadline']) {
 const date = new Date(event.start);
 const eventDate = new Intl.DateTimeFormat('pt-BR', { dateStyle:'full', timeStyle:'short', timeZone:event.timezone }).format(date);
 one('#event-date').textContent = eventDate[0].toUpperCase() + eventDate.slice(1);
-if (event.address) {
-  one('#location-note').textContent = event.address;
-  const routes = one('#routes');
-  const query = encodeURIComponent(event.address);
-  for (const [label, href] of [['Google Maps','https://www.google.com/maps/dir/?api=1&destination=' + query],['Waze','https://waze.com/ul?q=' + query + '&navigate=yes']]) {
-    const link = document.createElement('a');
-    link.className = 'under'; link.textContent = label; link.href = href;
-    routes.append(link);
-  }
-  routes.hidden = false;
-}
+connectEventLinks(event);
+setupInstall();
 one('#schedule').replaceChildren(...event.schedule.map(([hour,label]) => {
   const li = document.createElement('li');
   const time = document.createElement('time');
@@ -61,22 +50,49 @@ one('#time-prev').onclick = () => moveTimeline(-1);
 one('#time-next').onclick = () => moveTimeline(1);
 
 const envelope = one('#envelope');
-if (!location.hash && !stored.get('ll-envelope') && !event.postWedding) envelope.showModal();
+const openButton = one('#open-envelope');
 let envelopeTimer;
+let motionMounted = false;
+function showEnvelope() {
+  if (envelope.open) return;
+  envelope.classList.remove('opening');
+  openButton.disabled = false;
+  envelope.showModal();
+}
+showEnvelope();
+window.addEventListener('pageshow', page => { if (page.persisted) showEnvelope(); });
 function closeEnvelope() {
   clearTimeout(envelopeTimer);
-  stored.set('ll-envelope');
   if (envelope.open) envelope.close();
+  if (!motionMounted) {
+    motionMounted = true;
+    window.scrollTo({top:0,behavior:'instant'});
+    mountStory();
+    mountCinema({
+      rail, list, progress:timelineProgress, timelineIndex,
+      changeDirection:callback => { directTimeline = callback; }
+    });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  const anchor = location.hash;
+  const target = anchor ? document.getElementById(decodeHash(anchor)) : null;
+  const storyPin = target?.id === 'historia' ? window.ScrollTrigger?.getById('story-sequence') : null;
+  if (storyPin) window.scrollTo({top:Math.ceil(storyPin.start),behavior:'instant'});
+  else if (target) target.scrollIntoView({behavior:'instant'});
+  else window.scrollTo({top:0,behavior:'instant'});
   one('#inicio').focus({preventScroll:true});
   playCover();
 }
-one('#open-envelope').onclick = () => {
+function decodeHash(hash) {
+  try { return decodeURIComponent(hash.slice(1)); }
+  catch { return hash.slice(1); }
+}
+openButton.onclick = () => {
   if (reduced) { closeEnvelope(); return; }
-  one('#open-envelope').disabled = true;
+  openButton.disabled = true;
   envelope.classList.add('opening');
   envelopeTimer = setTimeout(closeEnvelope, 1300);
 };
-one('#skip-envelope').onclick = closeEnvelope;
 envelope.addEventListener('cancel', e => { e.preventDefault(); closeEnvelope(); });
 const menu = one('#menu-toggle');
 const nav = one('#nav');
@@ -100,19 +116,6 @@ function tick() {
   }
 }
 tick(); setInterval(tick, 1000);
-export function download(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-const icsDate = time => new Date(time).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
-const escapeIcs = value => String(value).replace(/\\/g,'\\\\').replace(/[,;]/g, '\\$&').replace(/\r?\n/g,'\\n');
-all('[data-calendar]').forEach(button => button.onclick = () => {
-  const entries = [['UID','lucas-lucia-2027@lucianofvital.com.br'],['DTSTAMP',icsDate(Date.now())],['DTSTART',icsDate(event.start)],['DTEND',icsDate(event.end)],['SUMMARY', escapeIcs((event.demo ? '[Evento fictício] ' : '') + event.couple)],['LOCATION',escapeIcs([event.venue,event.address,event.city].filter(Boolean).join(', '))]];
-  const file = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Luciano F Vital//Convite//PT','BEGIN:VEVENT',...entries.map(entry => entry.join(':')),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
-  download(new Blob([file],{type:'text/calendar;charset=utf-8'}),'lucas-e-lucia.ics');
-});
 one('#share').onclick = async () => {
   const status = one('#share-status');
   try {
@@ -165,11 +168,3 @@ lightImage.addEventListener('touchend', e => {
   const offset = touchX - e.changedTouches[0].clientX;
   if (Math.abs(offset)>38) viewPhoto(current + Math.sign(offset));
 },{passive:true});
-mountCinema({
-  rail,
-  list,
-  progress: timelineProgress,
-  envelope,
-  timelineIndex,
-  changeDirection: callback => { directTimeline = callback; }
-});

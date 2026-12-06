@@ -33,11 +33,10 @@ function mountSound() {
   audio.addEventListener('pause', reflect);
 }
 
-export function mountCinema({ rail, list, progress, envelope, timelineIndex, changeDirection }) {
+export function mountCinema({ rail, list, progress, timelineIndex, changeDirection }) {
   mountSound();
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
-  if (!envelope.open) playCover();
   const media = gsap.matchMedia();
   media.add(motionQuery, () => {
     gsap.fromTo('.page-progress',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
@@ -47,8 +46,6 @@ export function mountCinema({ rail, list, progress, envelope, timelineIndex, cha
     ]) {
       gsap.fromTo(target,{yPercent:-travel/2,scale},{yPercent:travel/2,scale,ease:'none',scrollTrigger:{trigger,start:'top bottom',end:'bottom top',scrub:true}});
     }
-    gsap.fromTo('.collage figure:first-child',{clipPath:'inset(28% 10% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.collage',start:'top 96%',end:'top 46%',scrub:true}});
-    gsap.fromTo('.collage figure:nth-child(2)',{y:65,rotation:13},{y:-20,rotation:4,ease:'none',scrollTrigger:{trigger:'.collage',start:'top bottom',end:'bottom 35%',scrub:true}});
     const passing = trigger => ({trigger,start:'top bottom',end:'bottom top',scrub:.6});
     gsap.fromTo('.hero-frame',{y:0},{y:28,scrollTrigger:passing('.hero'),ease:'none'});
     gsap.fromTo('.farewell > div',{y:38},{y:-20,scrollTrigger:passing('.farewell'),ease:'none'});

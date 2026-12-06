@@ -58,3 +58,10 @@ A trilha instrumental **Uma história a dois** foi composta e sintetizada para e
 ### Montagem afetiva
 
 A sequência **Mais um pouquinho** usa a montagem em atos de [Afrologia](https://github.com/lucianofvital/afrologia/blob/main/script.js) como referência para montar e assentar a frase pela rolagem. O uso de máscaras e planos com velocidades diferentes dialoga com [o portfólio de Luciano](https://github.com/lucianofvital/lucianofvital/blob/main/js/motion.js). O retrato central vem das fotos originais do casal. A praia e o detalhe das mãos fazem parte do ensaio conceitual.
+
+### Agenda, rotas e instalação
+
+O convite abre um evento pré-preenchido no Google Agenda. O convidado salva o evento e escolhe o lembrete no calendário. O site não dispara um despertador do sistema. As rotas do Google Maps e do Waze levam ao Ballroom Recife, na Rua Sant’Anna, 65, em Casa Forte. A data continua sendo a data demonstrativa do convite. A ação **Instalar convite** usa o prompt do navegador quando disponível e mostra o caminho do Safari no iPhone. Após o primeiro acesso com conexão, a PWA guarda a interface e seus arquivos principais localmente. O calendário e o mapa dependem de internet.
+
+- [Add to Calendar Button](https://github.com/add2cal/add-to-calendar-button) — referência de interoperabilidade de calendários.
+- [Ballroom Recife](https://www.ballroom.com.br/recife) — endereço do espaço.
