@@ -44,3 +44,13 @@ O SQL é uma base de integração. As funções de produção, o painel autentic
 - [Experimental Wedding Invitation](https://www.behance.net/gallery/196647071/Experimental-Wedding-Invitation) — construção do convite em planos.
 - [Wedding Visual Identity & Editorial Design System](https://www.behance.net/gallery/244974989/Wedding-Visual-Identity-Editorial-Design-System) — contraste de escala e composição editorial.
 - [Susie & Jay](https://www.cssdesignawards.com/sites/susie-jay-a-journey-of-love/49520/) e [Tonami & Ayano](https://cssdesignawards.com/sites/tonami-ayanos-wedding-invitation/50372/) — abertura imersiva e narrativa guiada pela rolagem.
+
+## Direção de arte e movimento
+
+O refinamento aplica os capítulos de composição, grid, tipografia e motion do Manual do Profissional Criativo. O convite abre com tipografia mascarada, seguido de uma colagem com planos independentes, uma cena de pausa à beira-mar, uma sequência de capítulos na rolagem e uma galeria que revela as fotos por máscaras. Em telas menores, a linha do tempo usa gesto horizontal nativo. A preferência de movimento reduzido desativa o pinning e o paralaxe.
+
+A trilha instrumental **Uma história a dois** foi composta e sintetizada para este projeto. Ela é hospedada no repositório e toca a partir do botão na capa.
+
+- [CodePen do GreenSock](https://codepen.io/GreenSock/pen/WNjaxKp) — referência de rolagem vertical com sequência horizontal.
+- [GSAP no GitHub](https://github.com/greensock/GSAP) — biblioteca de animação já usada no projeto.
+- [Adovasio](https://www.awwwards.com/sites/adovasio) — referência visual de ritmo e fotografia editorial.

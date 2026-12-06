@@ -1,3 +1,4 @@
+import { playCover, mountCinema } from './cinema.js';
 import { event } from './config.js';
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -49,7 +50,9 @@ function timelineIndex() {
   if (max > 0 && rail.scrollLeft >= max - 3) return list.children.length - 1;
   return [...list.children].findLastIndex(item => item.offsetLeft - list.firstElementChild.offsetLeft <= rail.scrollLeft + 5);
 }
+let directTimeline = null;
 function moveTimeline(direction) {
+  if (directTimeline) { directTimeline(direction); return; }
   const item = list.children[Math.max(0, Math.min(list.children.length - 1, timelineIndex() + direction))];
   rail.scrollTo({left:item.offsetLeft - list.firstElementChild.offsetLeft, behavior: reduced ? 'instant' : 'smooth'});
 }
@@ -65,7 +68,7 @@ function closeEnvelope() {
   stored.set('ll-envelope');
   if (envelope.open) envelope.close();
   one('#inicio').focus({preventScroll:true});
-  if (!reduced && window.gsap) gsap.from('.hero-photo', {scale:1.06,duration:1.35,ease:'power2.out'});
+  playCover();
 }
 one('#open-envelope').onclick = () => {
   if (reduced) { closeEnvelope(); return; }
@@ -162,9 +165,11 @@ lightImage.addEventListener('touchend', e => {
   const offset = touchX - e.changedTouches[0].clientX;
   if (Math.abs(offset)>38) viewPhoto(current + Math.sign(offset));
 },{passive:true});
-if (!reduced && window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.fromTo('.collage figure:first-child img',{clipPath:'inset(12% 0 12% 0)'},{clipPath:'inset(0% 0 0% 0)',scrollTrigger:{trigger:'.collage',start:'top 96%',end:'top 36%',scrub:true}});
-  gsap.fromTo('.collage figure:nth-child(2)',{y:34,rotation:2},{y:-20,rotation:7,scrollTrigger:{trigger:'.collage',start:'top 96%',end:'bottom 44%',scrub:true}});
-  gsap.fromTo('.farewell>img',{scale:1.13},{scale:1,scrollTrigger:{trigger:'.farewell',start:'top bottom',end:'bottom bottom',scrub:true}});
-}
+mountCinema({
+  rail,
+  list,
+  progress: timelineProgress,
+  envelope,
+  timelineIndex,
+  changeDirection: callback => { directTimeline = callback; }
+});
