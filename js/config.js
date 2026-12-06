@@ -22,3 +22,14 @@ export const event = {
     ['2027','O nosso sim','O capítulo que queremos escrever com todas as pessoas que fazem parte da nossa caminhada.','ensaio']
   ]
 };
+
+export const demoInvites = { 'DEMO-L2': 2, 'DEMO-INDIVIDUAL': 0, 'DEMO-FAMILIA': 4 };
+export const moments = ['Cerimônia','Festa','Família','Amigos','Bastidores'];
+export const gifts = [
+  ['Um café da manhã na lua de mel', 'Lua de mel', 60, 'Uma manhã demorada, sem hora para acabar.', 'mar'],
+  ['Um cantinho de plantas para nossa casa', 'Nosso lar', 100, 'Um pedaço de verde para cuidar juntos.', 'ensaio'],
+  ['Um jantar romântico', 'Experiências', 150, 'Uma noite a dois para brindar com calma.', 'promessas'],
+  ['Uma experiência na lua de mel', 'Lua de mel', 250, 'Uma descoberta nova para guardar na memória.', 'olinda'],
+  ['Um pedacinho do nosso novo lar', 'Nosso lar', 350, 'Um carinho para os primeiros dias da nossa casa.', 'risadas'],
+  ['Uma contribuição para nossa próxima aventura', 'Contribuição livre', null, 'Um presente no valor que você preferir.', 'despedida']
+];
