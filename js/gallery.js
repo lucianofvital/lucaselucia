@@ -1,4 +1,4 @@
-import { placePhoto, photoBounds } from './shared-photo.js';
+import { placePhoto, photoBounds, photoTransform } from './shared-photo.js';
 
 const photos = [
   ['original-1','Um dia comum, um abraço bom.','Fotografia original'],
@@ -52,10 +52,11 @@ export function mountGallery() {
     try { await image.decode(); }
     catch { return; }
     if (id !== request || !lightbox.open || !image.naturalWidth) return;
-    surface = placePhoto(lightbox, image, bounds);
+    const target = photoBounds(image, 'contain');
+    surface = placePhoto(lightbox, image, target);
     image.style.visibility = 'hidden';
-    animation = gsap.to(surface, {
-      ...photoBounds(image, 'contain'), duration: .46, ease: 'power3.out', onComplete: clearTransition
+    animation = gsap.fromTo(surface, photoTransform(target, bounds), {
+      ...photoTransform(target, target), duration: .46, ease: 'power3.out', onComplete: clearTransition
     });
   }
 

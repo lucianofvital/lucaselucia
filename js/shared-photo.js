@@ -6,7 +6,20 @@ export function placePhoto(container, image, rect) {
   surface.className = 'shared-photo';
   for (const key of ['left', 'top', 'width', 'height']) surface.style[key] = rect[key] + 'px';
   container.append(surface);
+  surface.style.transformOrigin = '0 0';
   return surface;
+}
+
+export function photoTransform(frame, crop) {
+  const scale = Math.max(crop.width / frame.width, crop.height / frame.height);
+  const xInset = Math.max(0, (frame.width - crop.width / scale) / 2);
+  const yInset = Math.max(0, (frame.height - crop.height / scale) / 2);
+  return {
+    x: crop.left - frame.left - xInset * scale,
+    y: crop.top - frame.top - yInset * scale,
+    scale,
+    clipPath: crop.clipPath ?? `inset(${yInset}px ${xInset}px ${yInset}px ${xInset}px)`
+  };
 }
 
 export function photoBounds(image, fit, clippingParent) {

@@ -1,4 +1,4 @@
-import { placePhoto } from './shared-photo.js';
+import { placePhoto, photoTransform } from './shared-photo.js';
 
 const motionQuery = '(prefers-reduced-motion: no-preference)';
 const find = selector => document.querySelector(selector);
@@ -9,7 +9,7 @@ function mountSound() {
   const hero = find('.hero');
   new IntersectionObserver(([entry]) => {
     dock.classList.toggle('is-away', !entry.isIntersecting);
-  }, { threshold: 0 }).observe(hero);
+  }, { rootMargin: '-70px 0px 0px', threshold: 0 }).observe(hero);
   const label = find('#sound-label');
   const audio = find('#score');
   let playing = false;
@@ -56,6 +56,8 @@ function mountSound() {
 function matchScene(from, to, scrollTrigger) {
   const state = { progress: 0 };
   let surface;
+  let frame;
+  const ease = gsap.parseEase('power2.inOut');
   function remove() {
     surface?.remove();
     surface = null;
@@ -72,14 +74,15 @@ function matchScene(from, to, scrollTrigger) {
       const start = from.getBoundingClientRect();
       const end = to.getBoundingClientRect();
       if (!surface) {
-        surface = placePhoto(document.body, from, start);
+        frame = end;
+        surface = placePhoto(document.body, from, frame);
         surface.classList.add('scene-match');
       }
-      const step = gsap.parseEase('power2.inOut')(progress);
+      const step = ease(progress);
       const rect = Object.fromEntries(['left', 'top', 'width', 'height'].map(key =>
         [key, start[key] + (end[key] - start[key]) * step]));
       const opacity = Math.min(1, progress * 6, (1 - progress) * 5);
-      gsap.set(surface, { ...rect, opacity });
+      gsap.set(surface, { ...photoTransform(frame, rect), opacity });
     }
   });
   return remove;

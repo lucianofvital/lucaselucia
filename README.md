@@ -18,7 +18,7 @@ O PDF de 100 × 150 mm está em `print/qr-album.pdf`. A versão com sangria de 3
 
 - RSVP com os códigos `DEMO-L2` (2 acompanhantes), `DEMO-INDIVIDUAL` (0) e `DEMO-FAMILIA` (4). Digitar o mesmo código recupera a resposta local.
 - Envie uma foto pelo álbum e um recado pelo convite. No `admin.html`, aprove ou oculte a foto e o recado público. Volte ao álbum e ao convite no mesmo navegador para ver o resultado.
-- O painel lê as informações desse navegador e exporta confirmações CSV. Use dados fictícios. Os presentes são demonstrações sem cobrança. O módulo de áudio está desativado.
+- O painel lê as informações desse navegador e exporta confirmações CSV. Use dados fictícios. Os presentes são demonstrações sem cobrança. A trilha original está disponível pelo botão **Ouvir trilha** na capa e começa somente ao toque.
 - Ative `postWedding` em `js/config.js` para transformar a capa em uma abertura de memorial.
 
 ## Evolução para produção com Supabase
@@ -32,32 +32,47 @@ O PDF de 100 × 150 mm está em `print/qr-album.pdf`. A versão com sangria de 3
 
 O SQL é uma base de integração. As funções de produção, o painel autenticado, o filme de casamento e a exportação compartilhada do álbum dependem da infraestrutura do evento.
 
-## Verificações locais
+## Experiência cinematográfica 2.0
 
-- Chromium em 360, 390, 768, 1024 e 1440 px. Foram verificados envelope, navegação, largura da página, linha do tempo, contagem, download de calendário e lightbox via teclado.
-- RSVP com limite de acompanhantes, filtros e detalhes de presentes, recado público, envio de imagem, aprovação no painel, exportação em CSV, ampliação de foto, reação e solicitação de remoção.
-- Capa mobile verificada em conexão simulada de 720 kbps, com latência de 180 ms. QR decodificado a partir do PDF de 100 × 150 mm.
-- As capturas estão em `preview/`. A captura direta pela câmera depende do seletor do celular. Testes entre dispositivos e políticas de acesso dependem da ativação do ambiente Supabase.
+O prólogo abre o envelope em camadas. A fotografia impressa cresce e assume o enquadramento da capa. A capa usa versões WebP próprias para retrato e paisagem, com um recorte sobre os nomes e luz e textura em primeiro plano. As fotos originais e as imagens do ensaio conceitual permanecem identificadas no álbum.
+
+A rolagem vertical conduz três cenas laterais. O retrato da última cena chega à colagem **Mais um pouquinho**. As lembranças formam um álbum vertical com páginas sobrepostas, e a foto do último quadro reaparece na abertura da cerimônia. Em alturas abaixo de 580 px, com movimento reduzido ou quando a biblioteca de animação está indisponível, a história aparece em uma sequência vertical.
+
+O controle da trilha permanece acessível enquanto a música toca. A confirmação recebe o selo depois da gravação local. A galeria amplia a foto a partir de sua miniatura e aceita setas, Escape e gesto horizontal.
+
+## Personalizar para outro casal
+
+| O que editar | Onde |
+| --- | --- |
+| Nomes, datas, fuso, local, traje, links e textos da programação | `js/config.js` e dados iniciais e metadados de `index.html` |
+| História a três cenas, interlúdio, texto da capa e despedida | Seções correspondentes em `index.html` |
+| Lembranças e presentes | `event.timeline` e `gifts` em `js/config.js` |
+| Arquivos, legendas e créditos do álbum do casal | `assets/` e a lista `photos` em `js/gallery.js` |
+| Foto da carta e da capa | Troque as duas fontes de `.letter-photo` e das duas fotos em `.hero-stage`. Use o mesmo par nos três lugares. |
+| Foto desfocada por trás do envelope | Elemento `.intro-photo` em `index.html` |
+| Recorte do casal e enquadramento | `.hero-couple` e consultas de mídia em `cinema.css`. Ajuste o polígono à foto de cada formato. |
+| Foto do evento e passagem a partir da última lembrança | Escolha o mesmo arquivo na última entrada de `event.timeline` e em `.ceremony-photo`. Faça o mesmo no último quadro da história e em `.memory-print`. |
+| Selo, fontes, cores e trilha | `assets/selo.svg`, `assets/fonts/`, variáveis de `style.css` e `cinema.css` e o áudio `#score` |
+| Página inicial do aplicativo e modo offline | `manifest.webmanifest` e lista de arquivos em `sw.js`. Incremente a versão do cache e atualize URLs versionadas ao publicar. |
+| QR, cartão impresso e prévia de compartilhamento | `print/gerar.py`, `assets/compartilhar.jpg` e metadados Open Graph de `index.html` |
+
+A abertura fica em `js/prologue.js`, a história lateral em `js/story.js`, os movimentos de rolagem em `js/cinema.js` e a galeria em `js/gallery.js`. Para outro evento, confirme horários e localização e use fotos e áudio autorizados antes de publicar. O modo memorial usa `event.postWedding`.
+
+## Verificações da versão 2.0
+
+- Chromium em 320, 360, 390, 430, 768, 1024 e 1440 px, sem transbordamento horizontal. A abertura, a volta às cenas com teclas, a mudança de orientação, a alternativa vertical e a capa sem GSAP foram verificadas. Em WebKit com perfil de iPhone 13, foram verificados abertura, história lateral e lightbox.
+- Confirmação com código inválido, limite de acompanhantes e gravação local. Foram verificados presentes e seus filtros, galeria por teclado e gesto, trilha, modo memorial, recados públicos e privados, envio de foto, moderação, reação, solicitação de remoção, exportação CSV, compartilhamento e acesso direto por âncora.
+- O manifesto, os arquivos de cache, a volta da carta ao recarregar e a leitura offline após a primeira visita foram verificados. Os QR Codes dos dois PDFs foram decodificados e apontam para o álbum publicado. As URLs geradas para Google Agenda, Maps e Waze foram conferidas. Os diálogos nativos de instalação, calendário e rota dependem do dispositivo e de conexão com os serviços.
+- Em três execuções de laboratório no Chromium, viewport 390 × 844, cache frio, CPU 4× mais lenta, latência de 150 ms, download de 1,5 Mb/s e mapa excluído da medição, o LCP mediano foi **1,14 s** (intervalo de 1,08 a 1,32 s) e o CLS foi **0,002**. A maior duração registrada nas interações amostradas foi **56 ms**. O INP de visitantes exige medição em produção.
+- As capturas desta versão estão em [desktop](preview/convite-1440.jpg) e [celular](preview/convite-390.jpg).
 
 ## Referências de criação
 
-- [Experimental Wedding Invitation](https://www.behance.net/gallery/196647071/Experimental-Wedding-Invitation) — construção do convite em planos.
-- [Wedding Visual Identity & Editorial Design System](https://www.behance.net/gallery/244974989/Wedding-Visual-Identity-Editorial-Design-System) — contraste de escala e composição editorial.
-- [Susie & Jay](https://www.cssdesignawards.com/sites/susie-jay-a-journey-of-love/49520/) e [Tonami & Ayano](https://cssdesignawards.com/sites/tonami-ayanos-wedding-invitation/50372/) — abertura imersiva e narrativa guiada pela rolagem.
-
-## Direção de arte e movimento
-
-O refinamento aplica os capítulos de composição, grid, tipografia e motion do Manual do Profissional Criativo. O convite abre com tipografia mascarada, seguido de uma colagem com planos independentes, uma cena de pausa à beira-mar, uma sequência de capítulos na rolagem e uma galeria que revela as fotos por máscaras. Em telas menores, a linha do tempo usa gesto horizontal nativo. A preferência de movimento reduzido desativa o pinning e o paralaxe.
-
-A trilha instrumental **Uma história a dois** foi composta e sintetizada para este projeto. Ela é hospedada no repositório e toca a partir do botão na capa.
-
-- [CodePen do GreenSock](https://codepen.io/GreenSock/pen/WNjaxKp) — referência de rolagem vertical com sequência horizontal.
-- [GSAP no GitHub](https://github.com/greensock/GSAP) — biblioteca de animação já usada no projeto.
-- [Adovasio](https://www.awwwards.com/sites/adovasio) — referência visual de ritmo e fotografia editorial.
-
-### Montagem afetiva
-
-A sequência **Mais um pouquinho** usa a montagem em atos de [Afrologia](https://github.com/lucianofvital/afrologia/blob/main/script.js) como referência para montar e assentar a frase pela rolagem. O uso de máscaras e planos com velocidades diferentes dialoga com [o portfólio de Luciano](https://github.com/lucianofvital/lucianofvital/blob/main/js/motion.js). O retrato central vem das fotos originais do casal. A praia e o detalhe das mãos fazem parte do ensaio conceitual.
+- [Susie & Jay](https://www.cssdesignawards.com/sites/susie-jay-a-journey-of-love/49520/) e [A Love Story in Motion](https://www.yassineamraoui.com/work/a-love-story-in-motion) orientaram o prólogo imersivo e a passagem em atos.
+- [Tonami & Ayano](https://cssdesignawards.com/sites/tonami-ayanos-wedding-invitation/50372/) orientou o uso da linha desenhada que atravessa os quadros.
+- [Adovasio](https://www.behance.net/gallery/239977801/Adovasio-Website) orientou o ritmo editorial dos enquadramentos.
+- [The Boat](https://distil.im/projects/the-boat) orientou as diferenças de velocidade entre as camadas e as pausas da narrativa.
+- O [portfólio de Luciano](https://lucianofvital.com.br/) e a [documentação do ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) serviram de base à rolagem lateral e às transições reversíveis.
 
 ### Agenda, rotas e instalação
 

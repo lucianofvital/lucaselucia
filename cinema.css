@@ -354,3 +354,5 @@ body:has(#envelope[open]) { overflow: hidden; }
 @media (min-width: 1024px) {
   .hero-copy h1 { scale: 1.12 1; transform-origin: left center; }
 }
+
+.memorial .hero-copy h1 { z-index: 3; scale: none; max-width: min(100%, 13ch); }

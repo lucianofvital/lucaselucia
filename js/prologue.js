@@ -1,4 +1,4 @@
-import { placePhoto, photoBounds } from './shared-photo.js';
+import { placePhoto, photoBounds, photoTransform } from './shared-photo.js';
 
 export function mountPrologue({ prepare, enter }) {
   const dialog = document.querySelector('#envelope');
@@ -63,10 +63,13 @@ export function mountPrologue({ prepare, enter }) {
 
     timeline
       .add(() => {
-        surface = placePhoto(dialog, letterPhoto, letterPhoto.getBoundingClientRect());
-        dialog.classList.add('is-travelling');
+        const start = letterPhoto.getBoundingClientRect();
         const target = photoBounds(heroPhoto, 'cover', document.querySelector('.hero'));
-        gsap.to(surface, { ...target, duration: .65, ease: 'power3.inOut', overwrite: true });
+        surface = placePhoto(dialog, letterPhoto, target);
+        dialog.classList.add('is-travelling');
+        gsap.fromTo(surface, photoTransform(target, start), {
+          ...photoTransform(target, target), duration: .65, ease: 'power3.inOut'
+        });
       }, 1.29)
       .to('.intro-inner,.intro-photo', { opacity: 0, duration: .24 }, 1.37)
       .set('.hero-line > span', { yPercent: 118 }, 1.77)
