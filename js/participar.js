@@ -7,6 +7,8 @@ const code = field('code');
 const guests = field('guests');
 const presence = field('presence');
 const rsvpStatus = rsvp.querySelector('[data-status]');
+const stamp = rsvp.querySelector('.rsvp-seal');
+rsvp.addEventListener('input', () => { stamp.hidden = true; });
 const inviteCode = () => code.value.trim().toUpperCase();
 function limitGuests() {
   guests.max = presence.value === 'no' ? 0 : (demoInvites[inviteCode()] ?? 0);
@@ -42,9 +44,11 @@ rsvp.onsubmit = async e => {
   }
   const submit = rsvp.querySelector('.button');
   submit.disabled = true;
+  stamp.hidden = true;
   rsvpStatus.textContent = 'Salvando resposta local…';
   try {
     await demo.put('rsvp',{...data,id});
+    stamp.hidden = false;
     rsvpStatus.textContent = (data.presence === 'yes' ? 'Que alegria saber que você vai estar com a gente! Estamos contando os dias para te encontrar.' : 'Vamos sentir sua falta, mas agradecemos de coração pelo carinho e por fazer parte da nossa história.') + ' Resposta salva apenas neste navegador.';
   } catch {loadError(rsvpStatus);}
   finally { submit.disabled = false; }
@@ -71,12 +75,15 @@ const filters = one('#gift-filters');
 const categories = ['Todos',...new Set(gifts.map(gift => gift[1]))];
 function renderGifts(category) {
   for (const control of filters.children) control.setAttribute('aria-pressed', String(control.textContent===category));
+  giftList.classList.toggle('is-filtered', filters.hasAttribute('data-interacted'));
   giftList.replaceChildren(...gifts.filter(gift => category==='Todos' || gift[1]===category).map(([name,type,value,description,photo]) => {
     const article = node('article',null,'gift');
     const image = node('img');
     image.src = 'assets/' + photo + '.webp'; image.loading = 'lazy'; image.alt = '';
     const price = value === null ? 'Valor livre' : money.format(value);
-    article.append(image,node('p',type,'eyebrow'),node('h3',name),node('p',price),button('Quero presentear',() => {
+    const frame = node('div',null,'gift-photo');
+    frame.append(image);
+    article.append(frame,node('p',type,'eyebrow'),node('h3',name),node('p',price),button('Quero presentear',() => {
       one('#gift-title').textContent=name;
       one('#gift-description').textContent=description;
       one('#gift-value').textContent=price + ' · seleção demonstrativa.';
@@ -85,7 +92,10 @@ function renderGifts(category) {
     return article;
   }));
 }
-filters.append(...categories.map(category => button(category,()=>renderGifts(category))));
+filters.append(...categories.map(category => button(category,() => {
+  filters.setAttribute('data-interacted', '');
+  renderGifts(category);
+})));
 renderGifts('Todos');
 
 const book = one('#guestbook');

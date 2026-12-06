@@ -1,16 +1,31 @@
-import { connectEventLinks, setupInstall } from './integrations.js';
-import { mountStory } from './story.js';
-import { playCover, mountCinema } from './cinema.js';
+import { connectEventLinks, setupInstall } from './integrations.js?v=2';
+import { mountStory } from './story.js?v=2';
+import { mountCinema } from './cinema.js?v=2';
+import { mountPrologue } from './prologue.js';
+import { mountGallery } from './gallery.js';
+import { mountMemories } from './memories.js';
 import { event } from './config.js';
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 for (const group of ['date','city','venue','attire','deadline']) {
   all('[data-' + group + ']').forEach(node => {
     node.textContent = event[group === 'date' ? 'dateText' : group];
   });
 }
 const date = new Date(event.start);
+const shortDate = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit', month: '2-digit', year: 'numeric', timeZone: event.timezone
+}).format(date).split('/');
+const dateFeature = one('#date-feature');
+dateFeature.dateTime = event.start;
+dateFeature.setAttribute('aria-label', event.dateText);
+dateFeature.replaceChildren(...shortDate.map((part, index) => {
+  const span = document.createElement('span');
+  span.setAttribute('aria-hidden', 'true');
+  span.textContent = part + (index < shortDate.length - 1 ? '.' : '');
+  return span;
+}));
+one('.hero-date time').dateTime = event.start;
 const eventDate = new Intl.DateTimeFormat('pt-BR', { dateStyle:'full', timeStyle:'short', timeZone:event.timezone }).format(date);
 one('#event-date').textContent = eventDate[0].toUpperCase() + eventDate.slice(1);
 connectEventLinks(event);
@@ -22,78 +37,47 @@ one('#schedule').replaceChildren(...event.schedule.map(([hour,label]) => {
   li.append(time, label);
   return li;
 }));
-const list = one('#timeline');
-const rail = one('.rail');
-const timelineProgress = one('#timeline-progress');
-for (const [year,title,description,photo] of event.timeline) {
-  const li = document.createElement('li');
-  const img = document.createElement('img');
-  img.src = 'assets/' + photo + '.webp'; img.alt = ''; img.loading = 'lazy';
-  const label = document.createElement('span'); label.textContent = year; label.className = 'eyebrow';
-  const h3 = document.createElement('h3'); h3.textContent = title;
-  const text = document.createElement('p'); text.textContent = description;
-  li.append(img,label,h3,text); list.append(li);
-}
-function timelineIndex() {
-  const max = rail.scrollWidth - rail.clientWidth;
-  if (max > 0 && rail.scrollLeft >= max - 3) return list.children.length - 1;
-  return [...list.children].findLastIndex(item => item.offsetLeft - list.firstElementChild.offsetLeft <= rail.scrollLeft + 5);
-}
-let directTimeline = null;
-function moveTimeline(direction) {
-  if (directTimeline) { directTimeline(direction); return; }
-  const item = list.children[Math.max(0, Math.min(list.children.length - 1, timelineIndex() + direction))];
-  rail.scrollTo({left:item.offsetLeft - list.firstElementChild.offsetLeft, behavior: reduced ? 'instant' : 'smooth'});
-}
-rail.addEventListener('scroll', () => {timelineProgress.value = timelineIndex()+1;}, {passive:true});
-one('#time-prev').onclick = () => moveTimeline(-1);
-one('#time-next').onclick = () => moveTimeline(1);
+const scheduleLine = document.createElement('li');
+scheduleLine.className = 'schedule-line';
+scheduleLine.setAttribute('aria-hidden', 'true');
+one('#schedule').prepend(scheduleLine);
+mountMemories(event.timeline);
+mountGallery();
 
-const envelope = one('#envelope');
-const openButton = one('#open-envelope');
-let envelopeTimer;
-let motionMounted = false;
-function showEnvelope() {
-  if (envelope.open) return;
-  envelope.classList.remove('opening');
-  openButton.disabled = false;
-  envelope.showModal();
-}
-showEnvelope();
-window.addEventListener('pageshow', page => { if (page.persisted) showEnvelope(); });
-function closeEnvelope() {
-  clearTimeout(envelopeTimer);
-  if (envelope.open) envelope.close();
-  if (!motionMounted) {
-    motionMounted = true;
-    window.scrollTo({top:0,behavior:'instant'});
-    mountStory();
-    mountCinema({
-      rail, list, progress:timelineProgress, timelineIndex,
-      changeDirection:callback => { directTimeline = callback; }
-    });
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }
-  const anchor = location.hash;
-  const target = anchor ? document.getElementById(decodeHash(anchor)) : null;
-  const storyPin = target?.id === 'historia' ? window.ScrollTrigger?.getById('story-sequence') : null;
-  if (storyPin) window.scrollTo({top:Math.ceil(storyPin.start),behavior:'instant'});
-  else if (target) target.scrollIntoView({behavior:'instant'});
-  else window.scrollTo({top:0,behavior:'instant'});
-  one('#inicio').focus({preventScroll:true});
-  playCover();
-}
 function decodeHash(hash) {
   try { return decodeURIComponent(hash.slice(1)); }
   catch { return hash.slice(1); }
 }
-openButton.onclick = () => {
-  if (reduced) { closeEnvelope(); return; }
-  openButton.disabled = true;
-  envelope.classList.add('opening');
-  envelopeTimer = setTimeout(closeEnvelope, 1300);
-};
-envelope.addEventListener('cancel', e => { e.preventDefault(); closeEnvelope(); });
+let motionMounted = false;
+mountPrologue({
+  prepare() {
+    const anchor = decodeHash(location.hash);
+    const hero = !anchor || anchor === 'inicio';
+    if (hero) window.scrollTo({ top: 0, behavior: 'instant' });
+    return hero;
+  },
+  enter() {
+    if (!motionMounted) {
+      motionMounted = true;
+      // Pin spacers must be established before resolving links to later sections.
+      mountStory();
+      mountCinema();
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+        document.fonts?.ready.then(() => ScrollTrigger.refresh());
+      }
+    }
+    const target = document.getElementById(decodeHash(location.hash));
+    const pin = target?.id === 'historia' ? window.ScrollTrigger?.getById('story-sequence') : null;
+    if (pin) window.scrollTo({ top: Math.ceil(pin.start), behavior: 'instant' });
+    else if (target?.id === 'inicio' || !target) window.scrollTo({ top: 0, behavior: 'instant' });
+    else target.scrollIntoView({ behavior: 'instant' });
+
+    const focus = target || one('#inicio');
+    if (!focus.hasAttribute('tabindex')) focus.tabIndex = -1;
+    focus.focus({ preventScroll: true });
+  }
+});
 const menu = one('#menu-toggle');
 const nav = one('#nav');
 function toggleMenu(open) { menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open',open); }
@@ -123,48 +107,3 @@ one('#share').onclick = async () => {
     else {await navigator.clipboard.writeText(event.url);status.textContent='Link copiado.';}
   } catch (error) { if (error.name !== 'AbortError') status.textContent = event.url; }
 };
-
-const photos = [
-  ['original-1','Um dia comum, um abraço bom.','Fotografia original'],
-  ['olinda','Pelas ruas de Olinda.','Ensaio conceitual'],
-  ['original-2','Um instante de calmaria.','Fotografia original'],
-  ['mar','O nosso lugar.','Ensaio conceitual'],
-  ['risadas','Entre risadas.','Ensaio conceitual'],
-  ['original-3','Quase um beijo.','Fotografia original'],
-  ['promessas','Pequenas promessas.','Ensaio conceitual'],
-  ['original-4','Pertinho, como sempre.','Fotografia original'],
-  ['ensaio','Um dia que a gente imagina.','Ensaio conceitual']
-];
-const gallery = one('#gallery-grid');
-const lightbox = one('#lightbox');
-const lightImage = lightbox.querySelector('img');
-let current = 0, touchX = 0;
-function viewPhoto(index) {
-  current = (index + photos.length) % photos.length;
-  const [file,caption,type] = photos[current];
-  lightImage.src = 'assets/' + file + '.webp';
-  lightImage.alt = caption;
-  lightbox.querySelector('figcaption').textContent = caption + ' · ' + type;
-}
-photos.forEach(([file,caption,type], index) => {
-  const button = document.createElement('button');
-  const img = document.createElement('img');
-  img.src = 'assets/' + file + '.webp'; img.alt = ''; img.loading = 'lazy';
-  const label = document.createElement('span');
-  label.textContent = caption + ' · ' + type;
-  button.append(img,label);
-  button.onclick = () => {viewPhoto(index);lightbox.showModal();};
-  gallery.append(button);
-});
-lightbox.querySelector('[data-close]').onclick = () => lightbox.close();
-lightbox.querySelector('[data-prev]').onclick = () => viewPhoto(current-1);
-lightbox.querySelector('[data-next]').onclick = () => viewPhoto(current+1);
-lightbox.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft') viewPhoto(current-1);
-  if (e.key === 'ArrowRight') viewPhoto(current+1);
-});
-lightImage.addEventListener('touchstart', e => {touchX=e.changedTouches[0].clientX;},{passive:true});
-lightImage.addEventListener('touchend', e => {
-  const offset = touchX - e.changedTouches[0].clientX;
-  if (Math.abs(offset)>38) viewPhoto(current + Math.sign(offset));
-},{passive:true});

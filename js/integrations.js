@@ -68,7 +68,10 @@ export function setupInstall() {
     }
     const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
       (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    help.textContent = appleMobile
+    const embedded = /Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent);
+    help.textContent = embedded
+      ? 'Abra o link no Safari, Chrome ou Edge pelo menu deste aplicativo para instalar o convite.'
+      : appleMobile
       ? 'No Safari, toque em Compartilhar → Adicionar à Tela de Início. Se aparecer, ative Abrir como App da Web e toque em Adicionar.'
       : 'No Chrome ou Edge, abra o menu do navegador e procure Instalar app ou Adicionar à tela inicial.';
     dialog.showModal();
