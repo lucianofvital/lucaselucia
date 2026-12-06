@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Uma história a dois. Convite digital conceitual de Lucas & Lucia, por Luciano F. Vital.">
+<meta property="og:title" content="Lucas & Lucia · Uma história a dois">
+<meta property="og:description" content="18 de setembro de 2027 · Recife. Um convite digital conceitual.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucianofvital.github.io/lucaselucia/">
+<meta property="og:image" content="https://lucianofvital.github.io/lucaselucia/assets/compartilhar.jpg">
+<title>Lucas &amp; Lucia · Uma história a dois</title>
+<link rel="icon" href="assets/selo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/ScrollTrigger.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<dialog id="envelope" class="intro" aria-labelledby="envelope-title">
+  <div class="intro-inner">
+    <p class="eyebrow">Uma história a dois</p>
+    <h2 id="envelope-title">Tem uma história bonita<br> esperando por você.</h2>
+    <div class="envelope" aria-hidden="true"><div class="letter">Lucas <i>&amp;</i> Lucia</div><div class="pocket"></div><div class="flap"></div><img class="seal" src="assets/selo.svg" width="74" height="74" alt=""></div>
+    <p class="eyebrow" data-date>18 de setembro de 2027</p>
+    <button class="button" id="open-envelope" autofocus>Abrir nosso convite</button>
+    <button class="text-button" id="skip-envelope">Ir direto ao convite</button>
+  </div>
+</dialog>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Lucas e Lucia, início"><img src="assets/selo.svg" width="40" height="40" alt=""><span>Lucas <i>&amp;</i> Lucia</span></a>
+  <button id="menu-toggle" class="text-button menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Menu principal"><a href="#inicio">Início</a><a href="#historia">Nossa história</a><a href="#dia">O grande dia</a><a href="#album">Álbum</a></nav>
+  <a class="nav-cta" href="#confirmar">Confirmar presença</a>
+</header>
+<main>
+<section id="inicio" class="hero" tabindex="-1">
+  <picture class="hero-photo"><source media="(max-width: 660px)" srcset="assets/capa-mobile.webp"><img src="assets/capa.webp" width="1440" height="810" fetchpriority="high" alt="Lucas e Lucia abraçados entre as folhas de um jardim, em ensaio conceitual."></picture>
+  <div class="hero-copy">
+    <p class="eyebrow"><span></span> Vamos nos casar!</p>
+    <h1>Lucas <i>&amp;</i><br> Lucia<span>.</span></h1>
+    <p>Há encontros que mudam o caminho da gente. O nosso mudou a vida inteira. E queremos você por perto quando dissermos o nosso sim.</p>
+    <div class="hero-date"><time datetime="2027-09-18" data-date>18 de setembro de 2027</time><span data-city>Recife, Pernambuco</span></div>
+    <div class="actions"><a class="button" href="#confirmar">Confirmar minha presença</a><a class="under" href="#historia">Conhecer nossa história ↓</a></div>
+  </div>
+  <div class="hero-index" aria-hidden="true">01 <span></span> Uma história a dois</div>
+</section>
+<div class="ribbon"><span>18 SET 2027</span><span>✦</span><span>RECIFE, PE</span><span>✦</span><a href="#historia">Toda história tem um começo ↓</a></div>
+<section id="historia" class="section story">
+  <div class="collage"><figure><img src="assets/olinda.webp" width="800" height="1000" loading="lazy" alt="Ensaio conceitual do casal caminhando de mãos dadas por Olinda."></figure><figure><img src="assets/original-1.webp" width="740" height="522" loading="lazy" alt="O casal sorrindo para a câmera em foto original."></figure><span aria-hidden="true">desde<br>2020</span></div>
+  <div class="story-copy"><p class="eyebrow">Capítulo I · O encontro</p><h2>Antes de<br> sermos <i>nós.</i></h2><p>A gente não imaginava que uma conversa despretensiosa se transformaria em tanta coisa.</p><p>Entre encontros, risadas e aquela vontade de ficar mais um pouquinho, fomos descobrindo que havia algo especial acontecendo.</p><p>Quando percebemos, já fazíamos parte dos planos um do outro. E foi assim, sem grandes roteiros, que começou a nossa história.</p></div>
+</section>
+<section class="timeline" aria-labelledby="time-title"><div class="section"><p class="eyebrow">Capítulo II · As lembranças</p><h2 id="time-title">Até aqui, <i>tanta vida.</i></h2><div class="rail" tabindex="0" aria-label="Linha do tempo, role para ver os capítulos"><ol id="timeline"></ol></div><div class="rail-controls"><progress id="timeline-progress" max="5" value="1" aria-label="Progresso na história"></progress><div><button id="time-prev" aria-label="Capítulo anterior">←</button><button id="time-next" aria-label="Próximo capítulo">→</button></div></div></div></section>
+<section id="dia" class="event section"><div><p class="eyebrow">Capítulo III · A celebração</p><h2>O dia do <i>nosso sim.</i></h2><p>Depois de tantos momentos compartilhados, chegou a hora de celebrar tudo o que construímos juntos.</p><p>Preparamos esse dia com muito carinho e queremos dividir cada instante com vocês.</p><dl class="event-data"><div><dt>Data e horário</dt><dd id="event-date">Sábado, 18 de setembro de 2027, às 16h</dd></div><div><dt>Local</dt><dd><span data-venue>Jardim das Palmeiras</span> · <span data-city>Recife, Pernambuco</span></dd></div><div><dt>Traje</dt><dd data-attire>Esporte fino</dd></div></dl><p id="location-note" class="note">Local fictício para demonstração.</p><div id="routes" class="actions" hidden></div><button class="button" data-calendar>Salvar na agenda</button></div>
+<div class="event-side"><img src="assets/ensaio.webp" width="800" height="1000" loading="lazy" alt="Ensaio matrimonial conceitual em um jardim tropical."><div class="count-panel"><p id="count-message">Falta pouco para celebrarmos juntos.</p><div id="count" aria-label="Contagem regressiva" role="timer"><div><b>–</b><span>Dias</span></div><div><b>–</b><span>Horas</span></div><div><b>–</b><span>Min</span></div><div><b>–</b><span>Seg</span></div></div></div></div></section>
+<section class="section schedule" id="programacao"><div><p class="eyebrow">Programação · Recife</p><h2>Cada momento,<br><i>uma lembrança.</i></h2><p>Nossa celebração será ao ar livre. Sugerimos <span data-attire>esporte fino</span> e calçados confortáveis.</p></div><ol id="schedule"></ol></section>
+<section id="album" class="section gallery"><p class="eyebrow">Álbum do casal</p><h2>O amor nos <i>pequenos instantes.</i></h2><p>Nem todas as nossas lembranças cabem em palavras.</p><div id="gallery-grid" class="gallery-grid"></div></section>
+<section id="confirmar" class="section center"><p class="eyebrow">Confirmação de presença</p><h2>Podemos guardar<br><i>um lugar para você?</i></h2><p>Confirme sua presença até <strong data-deadline>4 de setembro de 2027</strong>.</p><p class="note">O formulário demonstrativo entra na próxima versão do convite.</p></section>
+<section class="farewell"><img src="assets/despedida.webp" width="1200" height="675" loading="lazy" alt="O casal caminha de costas em direção à luz, em ensaio conceitual."><div><p class="eyebrow">O próximo capítulo</p><h2>O melhor ainda<br><i>está por vir.</i></h2><p>Obrigado por fazer parte de quem somos, das histórias que carregamos e da vida que estamos construindo.</p><p class="sign">Com amor,<br>Lucas &amp; Lucia</p><div class="actions"><a class="button" href="#confirmar">Até o nosso grande dia!</a><button class="text-button" id="share">Compartilhar convite</button></div><p id="share-status" role="status"></p></div></section>
+</main>
+<footer><img src="assets/selo.svg" width="42" height="42" alt=""><div><strong>Lucas &amp; Lucia · 2027</strong><br>Projeto conceitual de experiência matrimonial.</div><a href="https://lucianofvital.com.br">Design &amp; Desenvolvimento<br>Luciano F. Vital ↗</a></footer>
+<dialog class="lightbox" id="lightbox" aria-label="Visualizador de fotografias"><button data-close aria-label="Fechar">×</button><figure><img alt=""><figcaption></figcaption></figure><button data-prev aria-label="Foto anterior">←</button><button data-next aria-label="Próxima foto">→</button></dialog>
+</body></html>
