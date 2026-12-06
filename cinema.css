@@ -67,3 +67,4 @@
 .memory .memory-print figcaption{display:block;padding:.7rem .15rem .2rem;text-align:left;font:italic 600 clamp(1rem,1.65vw,1.4rem)/1 var(--verse)}
 .memory .memory-detail{position:absolute;inset:auto -2% 1% auto;z-index:2;width:24%;height:auto;aspect-ratio:1.45;object-fit:cover;border:6px solid #e5c8a4;box-shadow:1px 8px 22px #20140e8c;transform:rotate(4deg);pointer-events:none}
 @media(max-width:760px){.memory{min-height:auto}.memory-composition{width:min(86%,500px);display:grid;grid-template-columns:1fr;gap:1.8rem;padding:4.1rem 0 5rem}.memory .memory-words h2{font-size:clamp(3.3rem,13.4vw,6.6rem)}.memory .memory-print{width:86%;margin-left:1.4%}.memory .memory-detail{width:34%;right:-3%;bottom:7%}.memory::before{background:linear-gradient(180deg,#251710dd 0%,#3b281cc9 42%,#24160f90 100%)}}
+.memory .memory-print figcaption{max-width:59%;text-wrap:pretty}
