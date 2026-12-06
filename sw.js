@@ -1,9 +1,9 @@
 const prefix = 'lucas-lucia-';
-const version = prefix + '2026-12-06-cinema-v2';
+const version = prefix + '2026-12-06-cinema-v2.1';
 const files = [
   './', './index.html', './album.html', './admin.html', './style.css', './cinema.css?v=2',
-  './manifest.webmanifest', './js/app.js?v=2', './js/cinema.js?v=2', './js/story.js?v=2',
-  './js/prologue.js', './js/shared-photo.js', './js/gallery.js', './js/memories.js',
+  './manifest.webmanifest', './js/app.js?v=2.1', './js/cinema.js?v=2', './js/story.js?v=2',
+  './js/prologue.js?v=2.1', './js/shared-photo.js', './js/gallery.js', './js/memories.js',
   './js/integrations.js?v=2', './js/config.js', './js/demo.js', './js/participar.js?v=2',
   './js/album.js', './js/admin.js', './assets/gsap.min.js', './assets/ScrollTrigger.min.js',
   './assets/selo.svg', './assets/app-192.png', './assets/app-512.png',

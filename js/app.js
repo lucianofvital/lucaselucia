@@ -1,7 +1,7 @@
 import { connectEventLinks, setupInstall } from './integrations.js?v=2';
 import { mountStory } from './story.js?v=2';
 import { mountCinema } from './cinema.js?v=2';
-import { mountPrologue } from './prologue.js';
+import { mountPrologue } from './prologue.js?v=2.1';
 import { mountGallery } from './gallery.js';
 import { mountMemories } from './memories.js';
 import { event } from './config.js';
