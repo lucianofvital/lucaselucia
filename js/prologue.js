@@ -7,6 +7,7 @@ export function mountPrologue({ prepare, enter }) {
   let timeline;
   let surface;
   let opening = false;
+  let deadline;
 
   function show() {
     if (dialog.open || !dialog.showModal) return;
@@ -20,6 +21,7 @@ export function mountPrologue({ prepare, enter }) {
   }
 
   function finish() {
+    clearTimeout(deadline);
     opening = false;
     timeline?.kill();
     timeline = null;
@@ -47,6 +49,8 @@ export function mountPrologue({ prepare, enter }) {
     const letterPhoto = dialog.querySelector('.letter-photo img');
     const heroPhoto = document.querySelector('.hero-photo img');
     dialog.classList.add('is-opening');
+    // GSAP can stretch the timeline while the browser is dropping frames.
+    deadline = setTimeout(finish, 2850);
     timeline = gsap.timeline({ onComplete: finish })
       .to('.envelope', { scale: 1.03, duration: .28, ease: 'back.out(1.6)' }, 0)
       .to('.seal', { x: 24, y: 42, rotation: 26, opacity: 0, duration: .32, ease: 'power2.in' }, 0)
