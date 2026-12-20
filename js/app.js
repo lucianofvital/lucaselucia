@@ -1,8 +1,13 @@
-import { connectEventLinks, setupInstall } from './integrations.js?v=3';
-import { mountStory } from './story.js?v=3';
-import { mountCinema } from './cinema.js?v=3';
+import './gifts.js?v=4';
+import { mountNavigation } from './navigation.js?v=4';
+import { mountWall } from './wall.js?v=4';
+import './participar.js?v=4';
+import './album.js?v=4';
+import { connectEventLinks, setupInstall } from './integrations.js?v=4';
+import { mountStory } from './story.js?v=4';
+import { mountCinema } from './cinema.js?v=4';
 import { mountGallery } from './gallery.js';
-import { event } from './config.js?v=3';
+import { event } from './config.js?v=4';
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 for (const group of ['date','city','venue','attire','deadline']) {
@@ -29,44 +34,16 @@ one('#schedule').replaceChildren(...event.schedule.map(([hour,label]) => {
 }));
 const updateStory=mountStory(event.timeline);
 mountGallery();
-const menu=one('#menu-toggle');
-const nav=one('#nav');
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('is-open', open);
-  document.body.classList.toggle('menu-open',open);
-}
-menu.onclick=()=>toggleMenu(!nav.classList.contains('is-open'));
-document.addEventListener('click',e=>{
-  if (!e.target.closest('#menu-toggle')) toggleMenu(false);
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && nav.classList.contains('is-open')){toggleMenu(false);menu.focus();}
-});
-document.addEventListener('focusin', e=>{
-  if(!e.target.closest('.top')) toggleMenu(false);
-});
-matchMedia('(min-width:941px)').addEventListener('change',()=>toggleMenu(false));
+for(const el of all('[data-dismiss]'))el.onclick=()=>el.closest('dialog').close();
 const hero=one('.hero');
-const anchors=all('#nav a').map(a=>[a,document.getElementById(a.hash.slice(1))]);
 const movement=matchMedia('(prefers-reduced-motion: no-preference)');
 const frames=one('.frames');
 let queued=false;
 function render(){
   queued=false;
   frames.style.transform=movement.matches ? 'translateY('+Math.min(scrollY,hero.offsetHeight)*.17+'px)' : '';
-  document.body.classList.toggle('scrolled',scrollY>Math.min(105,hero.offsetHeight*.2));
+  document.body.classList.toggle('scrolled',scrollY>105);
   document.body.style.setProperty('--read',scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
-  let current=null;
-  for (const [a,section] of anchors) {
-    if (!section || section.hidden) continue;
-    const rect=section.getBoundingClientRect();
-    if(rect.top<=innerHeight*.4 && rect.bottom>=innerHeight*.4)current=a;
-  }
-  for(const [a] of anchors) {
-    if (a===current) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  }
   updateStory();
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(render);}}
@@ -74,8 +51,10 @@ window.addEventListener('scroll',queue,{passive:true});
 window.addEventListener('resize',queue);
 window.addEventListener('pageshow',queue);
 movement.addEventListener('change',queue);
-render();
 mountCinema();
+mountWall();
+mountNavigation(event);
+render();
 const digits = all('#count b');
 function tick() {
   const now = Date.now(), delta = date.getTime() - now;
@@ -97,25 +76,3 @@ one('#share').onclick = async () => {
   } catch (error) { if (error.name !== 'AbortError') status.textContent = event.url; }
 };
 
-// O trilho dos postais altera a altura da página durante a montagem.
-// Na recarga, reconstrua o ponto de leitura após resolvê-la, inclusive com âncora.
-const readingKey='lucas-lucia:reading';
-window.addEventListener('pagehide',()=>{
-  try {sessionStorage.setItem(readingKey,JSON.stringify({y:scrollY,path:location.href}));}
-  catch { /* O navegador pode bloquear armazenamento. */ }
-});
-if (performance.getEntriesByType('navigation')[0]?.type==='reload') {
-  let saved;
-  try {saved=JSON.parse(sessionStorage.getItem(readingKey));} catch {}
-  if (saved?.path===location.href && Number.isFinite(saved.y)) {
-    history.scrollRestoration='manual';
-    window.addEventListener('pageshow',async e=>{
-      if(e.persisted) return;
-      await document.fonts.ready;
-      requestAnimationFrame(()=>{
-        scrollTo({top:saved.y,behavior:'instant'});
-        history.scrollRestoration='auto';
-      });
-    },{once:true});
-  }
-}

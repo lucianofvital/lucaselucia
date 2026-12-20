@@ -75,8 +75,8 @@ async function render() {
       });
       article.append(enlarge,node('p',photo.moment,'eyebrow'),node('h3',photo.caption||'Um instante da festa'),node('p',photo.name),like);
       if (photo.src) article.append(button('Compartilhar álbum',async() => {
-        try {await navigator.clipboard.writeText(location.href.split('#')[0]);galleryStatus.textContent='Link do álbum copiado.';}
-        catch {galleryStatus.textContent=location.href.split('#')[0];}
+        try {await navigator.clipboard.writeText(new URL('album.html',location.href).href);galleryStatus.textContent='Link do álbum copiado.';}
+        catch {galleryStatus.textContent=new URL('album.html',location.href).href;}
       }));
       else article.append(button('Solicitar remoção',async() => {
         try {await demo.put('photos',{...photo,removal:true});galleryStatus.textContent='Solicitação registrada no painel deste navegador.';}
@@ -90,3 +90,6 @@ async function render() {
 }
 filters.append(...['Todas',...moments].map(moment=>button(moment,()=>{selected=moment;render();})));
 render();
+
+document.addEventListener('invitation:view',e=>{if(e.detail==='coletivo')render();});
+window.addEventListener('focus',()=>{if(location.hash==='#coletivo')render();});

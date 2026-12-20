@@ -9,6 +9,11 @@
   "theme_color": "#491f22",
   "background_color": "#491f22",
   "lang": "pt-BR",
+  "shortcuts": [
+    {"name":"O grande dia","url":"./#dia"},
+    {"name":"Fotos","url":"./#album"},
+    {"name":"Recados","url":"./#recados"}
+  ],
   "icons": [
     {"src":"assets/app-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
     {"src":"assets/app-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}

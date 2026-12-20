@@ -1,5 +1,5 @@
-import { event,demoInvites,gifts } from './config.js?v=3';
-import { demo, node, button, loadError } from './demo.js';
+import { event,demoInvites } from './config.js?v=4';
+import { demo, node, loadError } from './demo.js';
 const one = selector => document.querySelector(selector);
 const rsvp = one('#rsvp');
 const field = name => rsvp.elements.namedItem(name);
@@ -62,67 +62,10 @@ if (event.postWedding) {
   document.body.classList.add('memorial');
   one('.hero h1').textContent = 'Foi lindo ter vocês com a gente.';
   one('.hero-copy .eyebrow').textContent = 'Nosso álbum de casamento';
-  one('.hero .button').href = 'album.html';
+  one('.hero .button').href = '#coletivo';
   one('.hero .button').textContent = 'Ver o álbum coletivo';
   one('#presentes').hidden = true;
-  document.querySelectorAll('a[href="#presentes"], a[href="#confirmar"]').forEach(link => { link.href = 'album.html'; link.textContent = 'Álbum coletivo'; });
+  document.querySelectorAll('a[href="#presentes"], a[href="#confirmar"]').forEach(link => { if (link.closest('.dock')) link.hidden=true; else {link.href = '#coletivo'; link.textContent = 'Álbum coletivo';} });
 }
-if (event.address) one('#faq-address').textContent = event.address;
 
-const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-const giftDialog = one('#gift-dialog');
-const giftList = one('#gifts');
-const filters = one('#gift-filters');
-const categories = ['Todos',...new Set(gifts.map(gift => gift[1]))];
-function renderGifts(category) {
-  for (const control of filters.children) control.setAttribute('aria-pressed', String(control.textContent===category));
-  giftList.classList.toggle('is-filtered', filters.hasAttribute('data-interacted'));
-  giftList.replaceChildren(...gifts.filter(gift => category==='Todos' || gift[1]===category).map(([name,type,value,description,photo]) => {
-    const article = node('article',null,'gift');
-    const image = node('img');
-    image.src = 'assets/' + photo + '.webp'; image.loading = 'lazy'; image.alt = '';
-    const price = value === null ? 'Valor livre' : money.format(value);
-    const frame = node('div',null,'gift-photo');
-    frame.append(image);
-    article.append(frame,node('p',type,'eyebrow'),node('h3',name),node('p',price),button('Quero presentear',() => {
-      one('#gift-title').textContent=name;
-      one('#gift-description').textContent=description;
-      one('#gift-value').textContent=price + ' · seleção demonstrativa.';
-      giftDialog.showModal();
-    }));
-    return article;
-  }));
-}
-filters.append(...categories.map(category => button(category,() => {
-  filters.setAttribute('data-interacted', '');
-  renderGifts(category);
-})));
-renderGifts('Todos');
 
-const book = one('#guestbook');
-const bookStatus = book.querySelector('[data-status]');
-async function renderNotes() {
-  const highlights = [{name:'Amigos do casal · exemplo fictício',message:'Que a vida de vocês tenha sempre tempo para dançar na cozinha.'}];
-  try {
-    highlights.push(...(await demo.list('notes')).filter(item => item.state==='approved' && !item.private));
-  } catch {loadError(bookStatus);}
-  one('#approved-notes').replaceChildren(...highlights.map(note => {
-    const article = node('article',null,'note-card');
-    article.append(node('blockquote',note.message),node('p',note.name,'eyebrow'));
-    return article;
-  }));
-}
-book.onsubmit = async e => {
-  e.preventDefault();
-  const data = new FormData(book);
-  const name = data.get('name').trim(), message = data.get('message').trim(), privateNote = data.has('private');
-  if (!name || !message) {bookStatus.textContent='Preencha seu nome e a mensagem.';return;}
-  const submit = book.querySelector('.button'); submit.disabled = true;
-  try {
-    await demo.put('notes',{id:crypto.randomUUID(),name,message,private:privateNote,state:'pending'});
-    book.reset();
-    bookStatus.textContent = privateNote ? 'Recado privado salvo neste navegador.' : 'Recado salvo para moderação neste navegador.';
-  } catch {loadError(bookStatus);}
-  finally { submit.disabled = false; }
-};
-renderNotes();

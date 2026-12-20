@@ -60,7 +60,7 @@ export function mountStory(entries) {
   let active = -1, progress = -1;
   let pinned = false;
   let travel = 0;
-  const media = matchMedia('(prefers-reduced-motion:no-preference) and (min-height:660px)');
+  const media = matchMedia('(prefers-reduced-motion:no-preference) and (min-height:730px)');
   const slides = entries.map((entry, i) => {
     const [year, title, text, file, note] = entry;
     const scene = document.createElement('article');
@@ -190,7 +190,7 @@ export function mountStory(entries) {
     track.style.transition='';
     progress=-1;
     pinned=media.matches;
-    travel=Math.round(innerHeight*.82)*last;
+    travel=Math.round(innerHeight*.55)*last;
     stage.style.setProperty('--travel',travel+'px');
     stage.classList.toggle('rail-on',pinned);
     stage.classList.toggle('carousel',!pinned);

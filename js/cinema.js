@@ -57,16 +57,12 @@ export function mountCinema() {
         opacity:0,y:20,stagger:.085,duration:.85,clearProps:'transform,opacity',ease:'power3.out'
       });
     }
-    for (const img of document.querySelectorAll('.tide img,.portrait img,.farewell > img')){
+    for (const img of document.querySelectorAll('.tide img,.portrait img')){
       gsap.fromTo(img,{scale:1.16,yPercent:-6},{yPercent:6,ease:'none',
         scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
-    }
-    for(const item of document.querySelectorAll('.section h2,.event-side,#schedule li,.gallery-grid button,.farewell h2')){
-      gsap.from(item,{y:32,opacity:.15,duration:.78,ease:'power2.out',clearProps:'transform,opacity',
-        scrollTrigger:{trigger:item,start:'top 97%',once:true}});
     }
     return ()=>mail.classList.remove('folding');
   });
   document.fonts.ready.then(()=>ScrollTrigger.refresh());
-  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>ScrollTrigger.refresh()));
+
 }

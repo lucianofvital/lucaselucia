@@ -6,14 +6,23 @@ Convite de casamento conceitual de Luciano F. Vital, para [abrir no navegador](h
 
 O visitante entra pela fotografia e pode confirmar presença sem atravessar a narrativa. A capa tem três enquadramentos e a trilha só começa ao toque. Ao abrir a carta, duas abas se afastam com a rolagem. Cada etapa da história vira um postal que o visitante pode virar, personalizar e salvar em JPEG de 1080 × 1350 px. O nome da dedicatória é desenhado no navegador.
 
-O menu, as setas, as datas e o gesto lateral oferecem caminhos equivalentes. Com movimento reduzido ou pouca altura, a história usa os controles sem prender a página. O álbum coletivo, os presentes, o livro de recados, a instalação e o painel continuam disponíveis.
+A barra de navegação, as setas, as datas e o gesto lateral oferecem caminhos equivalentes. Com movimento reduzido ou pouca altura, a história usa os controles sem prender a página. O álbum coletivo, os presentes, o livro de recados, a instalação e o painel continuam disponíveis.
+
+## O convite no celular
+
+Quando alguém sai da história para consultar o horário, a música continua. Ao tocar em Início, a pessoa volta ao mesmo ponto. A contagem encerra a narrativa. Os atalhos fixos abrem O grande dia, Fotos, Presentes e Recados. A confirmação continua no cabeçalho.
+
+- `js/navigation.js` controla as telas e o histórico. Os endereços `#dia`, `#programacao`, `#duvidas`, `#album`, `#coletivo`, `#enviar`, `#presentes`, `#recados` e `#confirmar` também abrem diretamente. O QR anterior continua válido.
+- `app.css` contém a navegação, as telas e as janelas de diálogo. As ilustrações dos presentes estão em `js/gifts.js`. Os favoritos são locais.
+- A sugestão de instalação aparece ao chegar à contagem ou após uma pausa na tela do local. O botão de instalação abre a janela a qualquer momento no navegador. A abertura em modo instalado oculta os dois. Depois de dispensar a sugestão, o aviso automático espera uma semana.
+- `js/community.js` reúne os exemplos identificados. Em Recados, o controle Balões guarda a preferência no aparelho. Fechar um balão pausa a sequência até recarregar ou reativar a opção. O toque no recado abre o mural. As mensagens somem durante a rolagem.
 
 ## Edição
 
 - Sirva a raiz com `python -m http.server 8080` e abra `http://localhost:8080`. Use também o caminho da subpasta ao testar no GitHub Pages.
 - Em `js/config.js`, edite os dados da celebração, horários, presentes e os cinco campos de cada postal na lista `timeline` (ano, título, história, foto e verso). Use quebras de linha curtas para a dedicatória.
 - A capa, a carta, os símbolos em SVG, a despedida e o texto inicial ficam em `index.html`. Os estilos compartilhados estão em `style.css` e a direção do convite em `cinema.css`.
-- Abertura e música em `js/cinema.js`. Postais e download em `js/story.js`. Menu, contagem e dados em `js/app.js`. Fotos e legendas em `js/gallery.js`. Agenda, mapa, rotas e instalação em `js/integrations.js`.
+- Abertura e música em `js/cinema.js`. Postais e download em `js/story.js`. Contagem e dados em `js/app.js`. Fotos e legendas em `js/gallery.js`. Agenda, mapa, rotas e instalação em `js/integrations.js`.
 - Ao mudar a versão, atualize as URLs dos módulos e o cache de `sw.js`. Mantenha as fotos para exportação na mesma origem. Ao trocar o domínio, revise os metadados e regenere o QR com `python print/gerar.py`, com ReportLab instalado.
 - O Google Agenda abre preenchido e o convidado salva e escolhe o aviso. Maps e Waze abrem a rota. A instalação depende do navegador. Os recursos externos e o mapa exigem internet.
 
@@ -37,6 +46,12 @@ O PDF de 100 × 150 mm está em `print/qr-album.pdf`. A versão com sangria de 3
 - Envie uma foto pelo álbum e um recado pelo convite. No `admin.html`, aprove ou oculte a foto e o recado público. Volte ao álbum e ao convite no mesmo navegador para ver o resultado.
 - O painel lê as informações desse navegador e exporta confirmações CSV. Use dados fictícios. Os presentes são demonstrações sem cobrança. A trilha original está disponível pelo botão **Ouvir trilha** na capa e começa somente ao toque.
 - Ative `postWedding` em `js/config.js` para transformar a capa em uma abertura de memorial.
+
+## Mural compartilhado
+
+Em modo local, as aprovações em `admin.html` só valem no mesmo navegador. Para ativar o mural dos convidados, aplique `database/mural.sql` uma vez no projeto Supabase do convite com a Data API ativa. Preencha `remote` em `js/community.js` com a URL do projeto e a chave **publicável** `sb_publishable_…`. Nunca inclua uma chave secreta no site. Atualize a versão do cache ao publicar.
+
+Apenas o nome e o recado público seguem para a tabela `convite_recados`. Em Table Editor, o responsável pode marcar `approved` para publicar ou desmarcar para retirar. Quem tem o link pode ler os recados aprovados. Os visitantes não podem aprovar ou alterar registros. O mural consulta os últimos 60 aprovados ao abrir a aba, ao voltar ao app e a cada 30 segundos em primeiro plano. Exemplos saem após a primeira aprovação online. Recados privados, fotos e respostas continuam restritos à demonstração neste navegador. Para uma festa real, limite envios por convidado e configure proteção contra spam antes de divulgar.
 
 ## Evolução para produção com Supabase
 
