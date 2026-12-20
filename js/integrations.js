@@ -17,7 +17,11 @@ export function connectEventLinks(event) {
   if (hasAddress) pick('#faq-address').textContent = destination;
   map.title = hasAddress ? 'Localização de ' + event.venue : 'Mapa de ' + event.city;
   const query = event.coordinates ? event.coordinates.lat + ',' + event.coordinates.lng : destination;
-  map.src = event.mapEmbed || decoratedUrl('https://maps.google.com/maps',{q:query,z:hasAddress ? '17' : '12',output:'embed'});
+  const mapUrl = event.mapEmbed || decoratedUrl('https://maps.google.com/maps',{q:query,z:hasAddress ? '17' : '12',output:'embed'});
+  const details = map.closest('details');
+  const loadMap = () => { if (!map.src) map.src = mapUrl; };
+  if (details) details.addEventListener('toggle', () => { if (details.open) loadMap(); });
+  else loadMap();
   const directions = hasAddress ? {api:'1',destination} : {api:'1',query:destination};
   const links = [
     ['Google Maps',decoratedUrl(hasAddress ? 'https://www.google.com/maps/dir/' : 'https://www.google.com/maps/search/',directions)],

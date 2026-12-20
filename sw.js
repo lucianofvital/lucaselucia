@@ -1,10 +1,10 @@
 const prefix = 'lucas-lucia-';
-const version = prefix + '2026-12-06-cinema-v2.1';
+const version = prefix + 'postais-v3';
 const files = [
-  './', './index.html', './album.html', './admin.html', './style.css', './cinema.css?v=2',
-  './manifest.webmanifest', './js/app.js?v=2.1', './js/cinema.js?v=2', './js/story.js?v=2',
-  './js/prologue.js?v=2.1', './js/shared-photo.js', './js/gallery.js', './js/memories.js',
-  './js/integrations.js?v=2', './js/config.js', './js/demo.js', './js/participar.js?v=2',
+  './', './index.html', './album.html', './admin.html', './style.css', './cinema.css?v=3',
+  './manifest.webmanifest', './js/app.js?v=3', './js/cinema.js?v=3', './js/story.js?v=3',
+  './js/shared-photo.js', './js/gallery.js',
+  './js/integrations.js?v=3', './js/config.js', './js/config.js?v=3', './js/demo.js', './js/participar.js?v=3',
   './js/album.js', './js/admin.js', './assets/gsap.min.js', './assets/ScrollTrigger.min.js',
   './assets/selo.svg', './assets/app-192.png', './assets/app-512.png',
   './assets/fonts/latin-0.woff2', './assets/fonts/latin-1.woff2',

@@ -3,149 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Uma história a dois. Convite digital conceitual de Lucas & Lucia, por Luciano F. Vital.">
-<meta property="og:title" content="Lucas & Lucia · Uma história a dois">
+<meta name="description" content="Postais de nós dois. Convite digital conceitual de Lucas & Lúcia, por Luciano F. Vital.">
+<meta property="og:title" content="Lucas & Lúcia · Convite de casamento">
 <meta property="og:description" content="18 de setembro de 2027 · Recife. Um convite digital conceitual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucianofvital.github.io/lucaselucia/">
 <meta property="og:image" content="https://lucianofvital.github.io/lucaselucia/assets/compartilhar.jpg">
-<title>Lucas &amp; Lucia · Uma história a dois</title>
+<title>Lucas &amp; Lúcia · Convite de casamento</title>
 <link rel="icon" href="assets/selo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/app-192.png">
-<meta name="theme-color" content="#8d302e">
+<meta name="theme-color" content="#491f22">
+<link rel="preload" href="assets/fonts/latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="cinema.css?v=2">
+<link rel="stylesheet" href="cinema.css?v=3">
 <script defer src="assets/gsap.min.js"></script>
 <script defer src="assets/ScrollTrigger.min.js"></script>
-<script type="module" src="js/app.js?v=2.1"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </head>
 <body>
-<a class="skip" href="#inicio">Ir para o conteúdo</a>
-<dialog id="envelope" class="intro" aria-labelledby="envelope-title">
-  <picture class="intro-photo" aria-hidden="true"><source media="(max-width: 660px)" srcset="assets/original-2.webp"><img src="assets/original-1.webp" width="740" height="522" fetchpriority="high" alt=""></picture>
-  <div class="intro-inner">
-    <header class="intro-title">
-      <p class="eyebrow">Uma história a dois</p>
-      <h2 id="envelope-title">Tem uma história bonita<br> esperando por você.</h2>
-    </header>
-    <div class="envelope" aria-hidden="true">
-      <div class="envelope-back"></div>
-      <div class="letter">
-        <picture class="letter-photo"><source media="(max-width: 660px)" srcset="assets/capa-mobile.webp"><img src="assets/capa.webp" width="1440" height="810" alt=""></picture>
-        <span>Lucas <i>&amp;</i> Lucia</span>
-      </div>
-      <div class="pocket"></div><div class="flap"></div>
-      <img class="seal" src="assets/selo.svg" width="74" height="74" alt="">
-    </div>
-    <div class="intro-action">
-      <p class="eyebrow" data-date>18 de setembro de 2027</p>
-      <button class="button" id="open-envelope" autofocus>Abrir nosso convite</button>
-    </div>
-  </div>
-</dialog>
-<header class="top"><div class="page-progress" aria-hidden="true"></div>
-  <a class="brand" href="#inicio" aria-label="Lucas e Lucia, início"><img src="assets/selo.svg" width="40" height="40" alt=""><span>Lucas <i>&amp;</i> Lucia</span></a>
-  <button id="menu-toggle" class="text-button menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Menu principal"><a href="#inicio">Início</a><a href="#historia">Nossa história</a><a href="#dia">O grande dia</a><a href="#presentes">Presentes</a><a href="#album">Álbum</a><a href="#recados">Recados</a></nav>
-  <a class="nav-cta" href="#confirmar">Confirmar presença</a>
+<a class="skip" href="#convite">Ir para o convite</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q12.9 11.5 22 12 12.9 12.5 12 24 11 12.5 2 12 11 11.5 12 0"/></symbol>
+    <symbol id="sun" viewBox="0 0 152 76">
+      <g stroke-width="1.2">
+        <path d="M50 54a26 26 0 1 1 52 0M19 54h114M48 61h56M60 68h32M71 74h10"/>
+        <path d="M106.7 50.0L115.7 48.8M105.9 46.0L125.3 40.8M104.6 42.1L113.0 38.7M102.8 38.5L120.2 28.5M100.6 35.1L107.7 29.6M97.9 32.1L112.1 17.9M94.9 29.4L100.4 22.3M91.5 27.2L101.5 9.8M87.9 25.4L91.3 17.0M84.0 24.1L89.2 4.7M80.0 23.3L81.2 14.3M76.0 23.0L76.0 3.0M72.0 23.3L70.8 14.3M68.0 24.1L62.8 4.7M64.1 25.4L60.7 17.0M60.5 27.2L50.5 9.8M57.1 29.4L51.6 22.3M54.1 32.1L39.9 17.9M51.4 35.1L44.3 29.6M49.2 38.5L31.8 28.5M47.4 42.1L39.0 38.7M46.1 46.0L26.7 40.8M45.3 50.0L36.3 48.8"/>
+      </g>
+      <use href="#spark" x="4" y="24" width="13" height="17"/>
+      <use href="#spark" x="135" y="24" width="13" height="17"/>
+    </symbol>
+  </defs>
+</svg>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Lucas e Lúcia, início"><span>L</span><i>&amp;</i><span>L</span></a>
+  <button id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <nav id="nav" aria-label="Menu principal">
+    <a href="#convite">O convite</a><a href="#historia">Nossa história</a><a href="#dia">O grande dia</a>
+    <a href="#presentes">Presentes</a><a href="#album">Álbum</a><a href="#recados">Recados</a>
+    <a class="extra" href="#coletivo">Enviar fotos</a><a class="extra" href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="nav-cta" href="#confirmar">Confirmar presença <svg><use href="#arrow"/></svg></a>
+  <div class="page-progress"></div>
 </header>
-  <div class="sound"><button id="sound" type="button" aria-pressed="false"><span class="sound-bars" aria-hidden="true"><b></b><b></b><b></b></span><span id="sound-label">Ouvir trilha</span></button><audio id="score" loop preload="none" src="assets/uma-historia-a-dois.mp3"></audio><span id="sound-status" role="status"></span></div>
+<div class="sound"><button id="sound" type="button" aria-pressed="false" aria-label="Trilha sonora"><span class="sound-bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="sound-label">Ouvir trilha</span></button><audio id="score" loop preload="none" src="assets/uma-historia-a-dois.mp3"></audio><span id="sound-status" role="status"></span></div>
 <main>
-<section id="inicio" class="hero" tabindex="-1">
-  <div class="hero-stage">
-    <picture class="hero-shot hero-photo"><source media="(max-width: 660px)" srcset="assets/capa-mobile.webp"><img src="assets/capa.webp" width="1440" height="810" alt="Lucas e Lucia abraçados entre as folhas de um jardim, em ensaio conceitual."></picture>
-    <picture class="hero-shot hero-couple" aria-hidden="true"><source media="(max-width: 660px)" srcset="assets/capa-mobile.webp"><img src="assets/capa.webp" width="1440" height="810" alt=""></picture>
-    <div class="hero-haze" aria-hidden="true"></div>
+<section id="inicio" class="hero" aria-label="Convite de casamento">
+  <div class="frames">
+    <img class="frame active" src="assets/mar.webp" alt="Lucas e Lúcia abraçados na areia, olhando o pôr do sol." width="1200" height="675" fetchpriority="high">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/capa-mobile.webp"><img class="frame second" src="assets/capa.webp" alt="Um abraço no jardim." aria-hidden="true" fetchpriority="low"></picture>
+    <img class="frame last" src="assets/despedida.webp" alt="O casal caminha junto, de costas, sob a luz do sol." aria-hidden="true" fetchpriority="low">
   </div>
-  <div class="hero-frame" aria-hidden="true"></div>
   <div class="hero-copy">
-    <p class="eyebrow"><span></span> Vamos nos casar!</p>
-    <h1><span class="hero-line"><span>Lucas <i>&amp;</i></span></span> <span class="hero-line"><span>Lucia<b>.</b></span></span></h1>
-    <p>Há encontros que mudam o caminho da gente. O nosso mudou a vida inteira. E queremos você por perto quando dissermos o nosso sim.</p>
-    <div class="hero-date"><time datetime="2027-09-18" data-date>18 de setembro de 2027</time><span data-city>Recife, Pernambuco</span></div>
-    <div class="actions"><a class="button" href="#confirmar">Confirmar minha presença</a><a class="under" href="#historia">Conhecer nossa história ↓</a></div>
+    <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    <p class="eyebrow">Convite de casamento</p>
+    <h1><span>Lucas</span> <span><i>&amp;</i> Lúcia</span></h1>
+    <p class="hero-date"><time datetime="2027-09-18">18 · 09 · 2027</time><svg aria-hidden="true"><use href="#spark"/></svg><span>Recife, PE</span></p>
+    <a class="button" id="open-envelope" href="#convite"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Abrir convite</a>
+  </div>
+  <a href="#convite" class="descend" aria-label="Rolar até a carta"><svg><use href="#arrow"/></svg></a>
+  <div class="switch" role="group" aria-label="Fotos de capa">
+    <button class="circle prev" aria-label="Capa anterior"><svg><use href="#arrow"/></svg></button>
+    <span class="meter" aria-live="polite"><span id="current">01</span><span class="track"></span>03</span>
+    <button class="circle next" aria-label="Próxima capa"><svg><use href="#arrow"/></svg></button>
   </div>
 </section>
-<section id="historia" class="story-sequence" aria-labelledby="story-title">
-  <header class="story-heading"><p class="eyebrow">Capítulo I · O encontro</p><h2 id="story-title">Antes de sermos <i>nós.</i></h2></header>
-  <div class="story-window" role="group" aria-label="Capítulos da história do casal">
-    <div class="story-track">
-      <article class="story-panel">
-        <figure class="story-print"><img src="assets/olinda.webp" width="800" height="1000" loading="lazy" alt="O casal caminhando de mãos dadas em Olinda, no ensaio conceitual."></figure>
-        <div class="story-text"><h3>Uma conversa.</h3><p>A gente não imaginava que uma conversa despretensiosa se transformaria em tanta coisa.</p></div>
-      </article>
-      <article class="story-panel">
-        <figure class="story-print"><img src="assets/original-1.webp" width="740" height="522" loading="lazy" alt="Lucas e Lucia abraçados e sorrindo para a câmera."></figure>
-        <figure class="story-inset" aria-hidden="true"><img src="assets/risadas.webp" width="800" height="1000" loading="lazy" alt=""></figure>
-        <div class="story-text"><h3>Mais um pouco.</h3><p>Entre encontros, risadas e aquela vontade de ficar mais um pouquinho, fomos descobrindo que havia algo especial acontecendo.</p></div>
-      </article>
-      <article class="story-panel">
-        <figure class="story-print"><img src="assets/original-2.webp" width="740" height="493" loading="lazy" alt="Lucas e Lucia de olhos fechados, abraçados."></figure>
-        <div class="story-text"><h3>Os planos mudaram.</h3><p>Quando percebemos, já fazíamos parte dos planos um do outro. E foi assim, sem grandes roteiros, que começou a nossa história.</p></div>
-      </article>
-      <svg class="story-thread" aria-hidden="true" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 114C89 81 116 158 185 121S236 11 309 39 367 157 438 124 539 69 603 94 666 141 739 88 786 22 844 29 924 136 997 96 1110 43 1200 76"/></svg>
+<section id="convite" class="mail" aria-labelledby="letter-title">
+  <div class="sheet">
+    <figure class="portrait"><img src="assets/capa-mobile.webp" width="800" height="1000" alt="De olhos fechados, entre as folhas do jardim."></figure>
+    <div class="paper">
+      <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+      <p class="eyebrow">Uma carta para você</p>
+      <h2 id="letter-title">A gente vai <i>casar.</i></h2>
+      <p>O dia em que a gente disser “sim” vai morar pra sempre na nossa memória. E quando a gente olhar pra trás, quer encontrar você na fotografia.</p>
+      <p>Vem celebrar nosso casamento com a gente?</p>
+      <p class="signature">Lucas &amp; Lúcia</p>
+      <a class="under" href="#dia"><span data-date></span> <svg><use href="#arrow"/></svg></a>
     </div>
-  </div>
-  <div class="story-nav" hidden>
-    <progress id="story-progress" value="1" max="3" aria-label="Progresso dos capítulos"></progress>
-    <div><button type="button" data-story-step="-1" aria-label="Cena anterior">←</button><button type="button" data-story-step="1" aria-label="Próxima cena">→</button></div>
+    <div class="fold left" aria-hidden="true"><img class="seal" src="assets/selo.svg" alt=""></div>
+    <div class="fold right" aria-hidden="true"></div>
   </div>
 </section>
-<section class="interlude memory" aria-labelledby="memory-title">
-  <img class="memory-landscape" src="assets/mar.webp" width="1200" height="675" loading="lazy" alt="">
-  <div class="memory-composition">
-    <div class="memory-words">
-      <h2 id="memory-title" class="memory-heading"><span>Mais um</span> <i>pouquinho.</i></h2>
-      <p>Era o que a gente queria depois de cada encontro. Quando percebemos, já fazíamos planos juntos.</p>
+<section id="historia" aria-label="Nossa história em cinco postais">
+  <div class="story-stage">
+    <svg aria-hidden="true" class="thread" viewBox="0 0 1440 670" preserveAspectRatio="none">
+      <path d="M-30 221C260 97 189 535 490 561S851 631 1050 580Q1393 490 1401 247C1408 99 1268 159 1287 259S1389 358 1500 274"/>
+    </svg>
+    <div class="story-head"><h2>Nossa <i>história</i></h2><p class="eyebrow">Postais de nós dois</p></div>
+    <div id="timeline"></div>
+    <div class="story-control" hidden>
+      <button class="circle prev" id="time-prev" aria-label="Postal anterior"><svg><use href="#arrow"/></svg></button>
+      <div class="years" aria-label="Escolha o ano"></div>
+      <button class="circle next" id="time-next" aria-label="Próximo postal"><svg><use href="#arrow"/></svg></button>
     </div>
-    <figure class="memory-print">
-      <img src="assets/original-2.webp" width="740" height="493" loading="lazy" alt="Lucas de olhos fechados, abraçado com Lucia, em uma fotografia original do casal.">
-      <figcaption>Daquelas horas em que o mundo fica quieto.</figcaption>
-    </figure>
-    <img class="memory-backing" src="assets/original-3.webp" width="740" height="493" loading="lazy" alt="" aria-hidden="true">
-    <img class="memory-detail" src="assets/promessas.webp" width="900" height="600" loading="lazy" alt="" aria-hidden="true">
+    <p id="reading" class="sr" role="status"></p>
   </div>
 </section>
-<section class="timeline" aria-labelledby="time-title">
-  <div class="section">
-    <p class="eyebrow">Capítulo II · As lembranças</p>
-    <h2 id="time-title">Até aqui, <i>tanta vida.</i></h2>
-    <div class="rail-controls" aria-label="Navegação das lembranças">
-      <progress id="timeline-progress" max="5" value="1" aria-label="Progresso nas lembranças"></progress>
-      <div><button id="time-prev" type="button" aria-label="Capítulo anterior">←</button><button id="time-next" type="button" aria-label="Próximo capítulo">→</button></div>
-    </div>
-    <ol id="timeline" class="memory-album" tabindex="0" aria-label="Linha do tempo"></ol>
+<section class="tide" aria-label="Contagem regressiva">
+  <img src="assets/promessas.webp" loading="lazy" alt="">
+  <div class="count-panel">
+    <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    <p id="count-message" class="eyebrow">Até o nosso sim</p>
+    <div id="count" aria-label="Contagem regressiva" role="timer"><div><b>–</b><span>Dias</span></div><div><b>–</b><span>Horas</span></div><div><b>–</b><span>Min</span></div><div><b>–</b><span>Seg</span></div></div>
+    <a href="#dia" class="under">Local e horário <svg><use href="#arrow"/></svg></a>
   </div>
 </section>
-<section class="ceremony-reveal" aria-label="A data do casamento">
-  <img class="ceremony-photo" src="assets/ensaio.webp" width="800" height="1000" loading="lazy" alt="">
-  <div class="curtain curtain-left" aria-hidden="true"></div><div class="curtain curtain-right" aria-hidden="true"></div>
-  <div class="ceremony-date"><p class="eyebrow">O grande dia</p><time datetime="2027-09-18" id="date-feature">18.09.2027</time><a class="under" href="#dia">Ver local e horário ↓</a></div>
-</section>
-<section id="dia" class="event section"><div><p class="eyebrow">Capítulo III · A celebração</p><h2>O dia do <i>nosso sim.</i></h2><p>Depois de tantos momentos compartilhados, chegou a hora de celebrar tudo o que construímos juntos.</p><p>Preparamos esse dia com muito carinho e queremos dividir cada instante com vocês.</p><dl class="event-data"><div><dt>Data e horário</dt><dd id="event-date">Sábado, 18 de setembro de 2027, às 16h</dd></div><div><dt>Local</dt><dd><span data-venue>Ballroom Recife</span> · <span data-city>Recife, Pernambuco</span></dd></div><div><dt>Traje</dt><dd data-attire>Esporte fino</dd></div></dl><p id="location-note" class="note">Rua Sant’Anna, 65, Casa Forte, Recife – PE.</p><div id="routes" class="actions"></div><iframe id="event-map" title="Mapa da região da cerimônia" loading="lazy" referrerpolicy="no-referrer"></iframe><div class="actions event-links"><a class="button" data-calendar href="https://calendar.google.com/" target="_blank" rel="noopener">Abrir na agenda</a><button class="text-button" type="button" data-install>Instalar convite</button></div><p class="note">Salve o evento no Google Agenda para configurar um aviso.</p></div>
-<div class="event-side"><div class="count-panel"><p id="count-message">Falta pouco para celebrarmos juntos.</p><div id="count" aria-label="Contagem regressiva" role="timer"><div><b>–</b><span>Dias</span></div><div><b>–</b><span>Horas</span></div><div><b>–</b><span>Min</span></div><div><b>–</b><span>Seg</span></div></div></div></div></section>
-<section class="section schedule" id="programacao"><div><p class="eyebrow">Programação · Recife</p><h2>Cada momento,<br><i>uma lembrança.</i></h2><p>Nossa celebração será ao ar livre. Sugerimos <span data-attire>esporte fino</span> e calçados confortáveis.</p></div><ol id="schedule"></ol></section>
-<section id="presentes" class="section"><p class="eyebrow">Lista de presentes</p><h2>Um carinho para o nosso <i>novo capítulo.</i></h2><p>Ter você ao nosso lado nesse dia já é um presente enorme. Se quiser contribuir com essa nova etapa, escolha com carinho e fique à vontade.</p><p class="note">Valores demonstrativos. Nenhuma cobrança é realizada.</p><div id="gift-filters" class="filters" aria-label="Categorias"></div><div id="gifts" class="gift-grid"></div></section>
-<section id="album" class="section gallery"><p class="eyebrow">Álbum do casal</p><h2>O amor nos <i>pequenos instantes.</i></h2><p>Nem todas as nossas lembranças cabem em palavras.</p><div id="gallery-grid" class="gallery-grid"></div></section>
-<section id="confirmar" class="section center"><p class="eyebrow">Confirmação de presença</p><h2>Podemos guardar<br><i>um lugar para você?</i></h2><p>Confirme sua presença até <strong data-deadline>4 de setembro de 2027</strong>.</p><form id="rsvp" class="form">
+<section id="dia" class="event section"><div><p class="eyebrow">A celebração</p><h2>O grande <i>dia.</i></h2><dl class="event-data"><div><dt>Data e horário</dt><dd id="event-date">Sábado, 18 de setembro de 2027, às 16h</dd></div><div><dt>Local</dt><dd><span data-venue>Ballroom Recife</span> · <span data-city>Recife, Pernambuco</span></dd></div><div><dt>Traje</dt><dd data-attire>Esporte fino</dd></div></dl><p id="location-note" class="note">Rua Sant’Anna, 65, Casa Forte, Recife – PE.</p><div id="routes" class="actions"></div><details class="map"><summary>Ver mapa</summary><iframe id="event-map" title="Mapa da região da cerimônia" loading="lazy" referrerpolicy="no-referrer"></iframe></details><div class="actions event-links"><a class="button" data-calendar href="https://calendar.google.com/" target="_blank" rel="noopener">Abrir na agenda</a><button class="text-button" type="button" data-install>Instalar convite</button></div><p class="note">Salve o evento no Google Agenda para configurar um aviso.</p></div>
+<figure class="event-side"><img src="assets/ensaio.webp" loading="lazy" alt="Lucas e Lúcia em trajes de casamento no jardim."></figure></section>
+<section class="section schedule" id="programacao"><div><p class="eyebrow">Programação · Recife</p><h2>Da chegada<br><i>à dança.</i></h2><p>Nossa celebração será ao ar livre. Sugerimos <span data-attire>esporte fino</span> e calçados confortáveis.</p></div><ol id="schedule"></ol></section>
+<section id="presentes" class="section"><p class="eyebrow">Lista de presentes</p><h2>Para a <i>vida a dois.</i></h2><p>Ter você ao nosso lado nesse dia já é um presente enorme. Se quiser contribuir com essa nova etapa, escolha com carinho e fique à vontade.</p><p class="note">Valores demonstrativos. Nenhuma cobrança é realizada.</p><div id="gift-filters" class="filters" aria-label="Categorias"></div><div id="gifts" class="gift-grid"></div></section>
+<section id="album" class="section gallery"><p class="eyebrow">Álbum do casal</p><h2>A gente, <i>de perto.</i></h2><p>Nem todas as nossas lembranças cabem em palavras.</p><div id="gallery-grid" class="gallery-grid"></div></section>
+<section id="confirmar" class="section center"><p class="eyebrow">Confirmação de presença</p><h2>Você <i>vem?</i></h2><p>Confirme sua presença até <strong data-deadline>4 de setembro de 2027</strong>.</p><div class="reply"><form id="rsvp" class="form">
 <p class="note">Demonstração. Use dados fictícios. A resposta fica neste navegador.</p>
-<label>Código do convite <input name="code" maxlength="20" required placeholder="Teste com DEMO-L2"></label>
+<label>Código do convite <input name="code" maxlength="20" required placeholder="Ex. DEMO-L2" value="DEMO-L2"></label>
 <label>Nome completo <input name="name" maxlength="100" required></label>
 <label>Você poderá participar? <select name="presence" required><option value="">Selecione</option><option value="yes">Sim, vou!</option><option value="no">Não poderei ir</option></select></label>
 <label>Acompanhantes <input type="number" name="guests" value="0" min="0" max="0" required></label>
 <label>Restrições alimentares (opcional) <textarea name="diet" maxlength="240"></textarea></label>
 <label>Mensagem privada (opcional) <textarea name="message" maxlength="400"></textarea></label>
 <button class="button">Confirmar minha resposta</button><img class="rsvp-seal" src="assets/selo.svg" width="74" height="74" alt="" aria-hidden="true" hidden><p role="status" data-status></p>
-</form></section>
+</form></div></section>
 <section class="section collective" id="coletivo"><div><p class="eyebrow">Pelo olhar de vocês</p><h2>Uma festa.<br><i>Muitos olhares.</i></h2><p>Aquela risada espontânea, um abraço apertado, uma dança inesperada. Compartilhe seus registros e faça parte do álbum.</p><div class="actions"><a class="button" href="album.html#enviar">Adicionar minhas fotos</a><a class="under" href="album.html">Ver o álbum coletivo</a></div></div><aside><img src="print/qr-album.svg" width="210" height="210" loading="lazy" alt="QR Code para abrir o álbum coletivo"><h3>A festa pelo seu olhar.</h3><a class="under" href="print/qr-album.pdf" download>Baixar peça para impressão · 10 × 15 cm</a></aside></section>
-<section id="recados" class="section"><p class="eyebrow">Livro de recados</p><h2>Palavras <i>que ficam.</i></h2><p>Deixe uma mensagem, um conselho, uma lembrança ou um desejo bonito para essa nova etapa da nossa história.</p><form id="guestbook" class="form"><p class="note">Simulação neste navegador. Recados públicos passam pela moderação demonstrativa.</p><label>Seu nome <input name="name" maxlength="70" required></label><label>Sua mensagem <textarea name="message" required maxlength="500"></textarea></label><label class="check"><input type="checkbox" name="private"> Mensagem privada aos noivos</label><button class="button">Deixar meu carinho</button><p role="status" data-status></p></form><div id="approved-notes" class="gift-grid"></div></section>
-<section class="section faq"><p class="eyebrow">Perguntas frequentes</p><h2>Pra você chegar <i>sem dúvidas.</i></h2><details><summary>Até quando posso confirmar minha presença?</summary><p>Até <span data-deadline></span>.</p></details><details><summary>Qual é o traje recomendado?</summary><p><span data-attire></span>. Recomendamos calçados confortáveis para a celebração ao ar livre.</p></details><details><summary>Como faço para chegar ao local?</summary><p id="faq-address">Ballroom Recife, Rua Sant’Anna, 65, Casa Forte, Recife – PE.</p></details><details><summary>Posso levar um acompanhante?</summary><p>O limite aparece no formulário após informar o código do convite.</p></details><details><summary>Como funciona a lista de presentes?</summary><p>Escolha uma sugestão para ver os detalhes. A lista é demonstrativa.</p></details><details><summary>Como compartilho minhas fotografias?</summary><p>Abra o <a href="album.html#enviar">álbum colaborativo</a> e selecione suas fotos. A demonstração salva os arquivos neste navegador.</p></details></section>
-<section class="farewell"><img src="assets/despedida.webp" width="1200" height="675" loading="lazy" alt="O casal caminha de costas em direção à luz, em ensaio conceitual."><div><p class="eyebrow">O próximo capítulo</p><h2>O melhor ainda<br><i>está por vir.</i></h2><p>Obrigado por fazer parte de quem somos, das histórias que carregamos e da vida que estamos construindo.</p><p class="sign">Com amor,<br>Lucas &amp; Lucia</p><div class="actions"><a class="button" href="#confirmar">Confirmar presença</a><button class="text-button" id="share">Compartilhar convite</button></div><p id="share-status" role="status"></p><a class="farewell-credit" href="https://lucianofvital.com.br/">Experiência digital por Luciano F. Vital</a></div></section>
+<section id="recados" class="section"><p class="eyebrow">Livro de recados</p><h2>Palavras <i>que ficam.</i></h2><p>Deixe uma mensagem, um conselho, uma lembrança ou um desejo bonito para essa nova etapa da nossa história.</p><form id="guestbook" class="form"><p class="note">Use dados fictícios. Os recados ficam neste navegador e os públicos passam pela moderação demo.</p><label>Seu nome <input name="name" maxlength="70" required></label><label>Sua mensagem <textarea name="message" required maxlength="500"></textarea></label><label class="check"><input type="checkbox" name="private"> Mensagem privada aos noivos</label><button class="button">Deixar meu carinho</button><p role="status" data-status></p></form><div id="approved-notes" class="gift-grid"></div></section>
+<section id="duvidas" class="section faq"><p class="eyebrow">Perguntas frequentes</p><h2>Pra você chegar <i>sem dúvidas.</i></h2><details><summary>Até quando posso confirmar minha presença?</summary><p>Até <span data-deadline></span>.</p></details><details><summary>Qual é o traje recomendado?</summary><p><span data-attire></span>. Recomendamos calçados confortáveis para a celebração ao ar livre.</p></details><details><summary>Como faço para chegar ao local?</summary><p id="faq-address">Ballroom Recife, Rua Sant’Anna, 65, Casa Forte, Recife – PE.</p></details><details><summary>Posso levar um acompanhante?</summary><p>O limite aparece no formulário após informar o código do convite.</p></details><details><summary>Como funciona a lista de presentes?</summary><p>Escolha uma sugestão para ver os detalhes. A lista é demonstrativa.</p></details><details><summary>Como compartilho minhas fotografias?</summary><p>Abra o <a href="album.html#enviar">álbum colaborativo</a> e selecione suas fotos. A demonstração salva os arquivos neste navegador.</p></details></section>
+<section class="farewell"><img src="assets/despedida.webp" width="1200" height="675" loading="lazy" alt="O casal caminha de costas em direção à luz, em ensaio conceitual."><div><p class="eyebrow">O próximo capítulo</p><h2>Até a <i>festa!</i></h2><p>Obrigado por fazer parte de quem somos, das histórias que carregamos e da vida que estamos construindo.</p><p class="sign">Com amor,<br>Lucas &amp; Lúcia</p><div class="actions"><a class="button" href="#confirmar">Confirmar presença</a><button class="text-button" id="share">Compartilhar convite</button></div><p id="share-status" role="status"></p><a class="farewell-credit" href="https://lucianofvital.com.br/">Experiência digital por Luciano F. Vital</a></div></section>
 </main>
-<footer><img src="assets/selo.svg" width="42" height="42" alt=""><div><strong>Lucas &amp; Lucia · 2027</strong><br>Projeto conceitual de experiência matrimonial.</div><a href="admin.html">Painel demo</a><button class="text-button" type="button" data-install>Instalar convite</button></footer>
+<dialog id="souvenir" class="modal" aria-labelledby="souvenir-title">
+  <form method="dialog"><button class="circle close" aria-label="Fechar">×</button></form>
+  <h3 id="souvenir-title">Seu <i>postal</i></h3>
+  <canvas width="1080" height="1350" aria-label="Prévia do postal personalizado"></canvas>
+  <label>Seu nome (opcional)<input maxlength="32" placeholder="Para quem vai este postal?" autocomplete="off"></label>
+  <a download="Lucas-e-Lucia.jpg" class="button">Baixar postal</a><p role="status"></p>
+</dialog>
+<footer><img src="assets/selo.svg" width="42" height="42" alt=""><div><strong>Lucas &amp; Lúcia · 2027</strong><br>Projeto conceitual de experiência matrimonial.</div><a href="admin.html">Painel demo</a><button class="text-button" type="button" data-install>Instalar convite</button></footer>
 <dialog id="gift-dialog" class="modal" aria-labelledby="gift-title"><h3 id="gift-title"></h3><p id="gift-description"></p><p id="gift-value"></p><form method="dialog"><button class="button">Fechar</button></form></dialog>
-<script type="module" src="js/participar.js?v=2"></script>
+<script type="module" src="js/participar.js?v=3"></script>
 <dialog id="install-dialog" class="modal" aria-labelledby="install-title"><h3 id="install-title">Instalar o convite</h3><p id="install-help"></p><form method="dialog"><button class="button">Fechar</button></form></dialog>
 <dialog class="lightbox" id="lightbox" aria-label="Visualizador de fotografias"><button data-close aria-label="Fechar">×</button><figure><img alt=""><figcaption></figcaption></figure><button data-prev aria-label="Foto anterior">←</button><button data-next aria-label="Próxima foto">→</button></dialog>
 </body></html>

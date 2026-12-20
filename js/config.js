@@ -1,5 +1,5 @@
 export const event = {
-  couple: 'Lucas & Lucia',
+  couple: 'Lucas & Lúcia',
   dateText: '18 de setembro de 2027',
   start: '2027-09-18T16:00:00-03:00',
   end: '2027-09-18T23:59:00-03:00',
@@ -16,11 +16,11 @@ export const event = {
   url: 'https://lucianofvital.github.io/lucaselucia/',
   schedule: [['15h30','Chegada dos convidados'],['16h00','Cerimônia'],['17h00','Brinde e fotografias'],['18h00','Jantar'],['20h00','Festa']],
   timeline: [
-    ['2020','O primeiro encontro','Era para ser só mais um dia. Acabou sendo o começo de tudo.','olinda'],
-    ['2021','O nosso primeiro capítulo','Descobrimos que as coisas mais simples ficam melhores quando estamos juntos.','risadas'],
-    ['2023','Planos a dois','Começamos a imaginar um futuro que tivesse espaço para nós dois.','mar'],
-    ['2026','O pedido','Uma pergunta, um sorriso e a certeza de que ainda tínhamos muita história para viver.','promessas'],
-    ['2027','O nosso sim','O capítulo que queremos escrever com todas as pessoas que fazem parte da nossa caminhada.','ensaio']
+    ['2020','Uma conversa.','O sol foi embora antes da gente. Na hora de dizer tchau, sobrou assunto para o dia seguinte.','olinda','A rua acabou.\nA conversa dobrou a esquina.'],
+    ['2021','Mais um pouquinho.','Era o que a gente pedia depois de cada encontro. Foi de pouquinho em pouquinho que a gente ficou.','risadas','De todos os lugares da cidade,\no meu preferido era do teu lado.'],
+    ['2023','Planos a dois.','Na areia, a gente desenhou a planta de uma casa. A maré levou o desenho. A vontade ficou.','mar','O mar desfez a sala,\no quarto, a varanda.\nA gente guardou a chave.'],
+    ['2026','O pedido.','Tinha um discurso ensaiado. Na hora, bastaram três palavras e uma mão procurando a outra.','promessas','Quer casar comigo?\nO sim chegou aos olhos\nantes de chegar à boca.'],
+    ['2027','O nosso sim.','Agora é tua vez de entrar na fotografia. A gente guardou um lugar pra você.','ensaio','Quando a gente contar esse dia,\nteu abraço vai fazer parte.']
   ]
 };
 

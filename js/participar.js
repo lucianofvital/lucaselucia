@@ -1,4 +1,4 @@
-import { event,demoInvites,gifts } from './config.js';
+import { event,demoInvites,gifts } from './config.js?v=3';
 import { demo, node, button, loadError } from './demo.js';
 const one = selector => document.querySelector(selector);
 const rsvp = one('#rsvp');
@@ -17,6 +17,7 @@ function limitGuests() {
 }
 code.oninput = () => { code.setCustomValidity(''); limitGuests(); };
 presence.onchange = limitGuests;
+limitGuests();
 code.onchange = async () => {
   const current = inviteCode();
   try {
@@ -60,7 +61,7 @@ if (event.postWedding || Date.now() > Date.parse(event.deadlineEnd)) {
 if (event.postWedding) {
   document.body.classList.add('memorial');
   one('.hero h1').textContent = 'Foi lindo ter vocês com a gente.';
-  one('.hero-copy > p:not(.eyebrow)').textContent = 'O dia passou depressa. Agora, esse espaço guarda um pedacinho de cada abraço, palavra e lembrança.';
+  one('.hero-copy .eyebrow').textContent = 'Nosso álbum de casamento';
   one('.hero .button').href = 'album.html';
   one('.hero .button').textContent = 'Ver o álbum coletivo';
   one('#presentes').hidden = true;

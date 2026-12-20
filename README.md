@@ -1,10 +1,27 @@
-# Lucas & Lucia · Uma história a dois
+# Lucas & Lúcia · Postais de nós dois
 
-Convite de casamento conceitual criado por Luciano F. Vital. As datas, a história e o local são fictícios. As fotos originais convivem com um ensaio conceitual gerado a partir das referências. Identidade em marfim, café, bordô, oliva e terracota, com Bodoni Moda, Cormorant Garamond e DM Sans.
+Convite de casamento conceitual de Luciano F. Vital, para [abrir no navegador](https://lucianofvital.github.io/lucaselucia/). O casal e os dados da celebração fazem parte da demonstração. A galeria identifica as fotos originais e o ensaio conceitual.
 
-## Abrir e editar
+## A experiência
 
-Sirva a raiz com `python -m http.server 8080` e abra `http://localhost:8080`. O site usa HTML, CSS, módulos JavaScript e GSAP 3.13.0. A demo funciona sem conta externa. Edite dados, datas, endereço, presentes e modo memorial em `js/config.js`. Os textos narrativos estão no HTML e as imagens estão em `assets/`. Ao alterar o domínio, revise os metadados em `index.html` e regenere o QR com `python print/gerar.py` a partir da raiz, com ReportLab instalado.
+O visitante entra pela fotografia e pode confirmar presença sem atravessar a narrativa. A capa tem três enquadramentos e a trilha só começa ao toque. Ao abrir a carta, duas abas se afastam com a rolagem. Cada etapa da história vira um postal que o visitante pode virar, personalizar e salvar em JPEG de 1080 × 1350 px. O nome da dedicatória é desenhado no navegador.
+
+O menu, as setas, as datas e o gesto lateral oferecem caminhos equivalentes. Com movimento reduzido ou pouca altura, a história usa os controles sem prender a página. O álbum coletivo, os presentes, o livro de recados, a instalação e o painel continuam disponíveis.
+
+## Edição
+
+- Sirva a raiz com `python -m http.server 8080` e abra `http://localhost:8080`. Use também o caminho da subpasta ao testar no GitHub Pages.
+- Em `js/config.js`, edite os dados da celebração, horários, presentes e os cinco campos de cada postal na lista `timeline` (ano, título, história, foto e verso). Use quebras de linha curtas para a dedicatória.
+- A capa, a carta, os símbolos em SVG, a despedida e o texto inicial ficam em `index.html`. Os estilos compartilhados estão em `style.css` e a direção do convite em `cinema.css`.
+- Abertura e música em `js/cinema.js`. Postais e download em `js/story.js`. Menu, contagem e dados em `js/app.js`. Fotos e legendas em `js/gallery.js`. Agenda, mapa, rotas e instalação em `js/integrations.js`.
+- Ao mudar a versão, atualize as URLs dos módulos e o cache de `sw.js`. Mantenha as fotos para exportação na mesma origem. Ao trocar o domínio, revise os metadados e regenere o QR com `python print/gerar.py`, com ReportLab instalado.
+- O Google Agenda abre preenchido e o convidado salva e escolhe o aviso. Maps e Waze abrem a rota. A instalação depende do navegador. Os recursos externos e o mapa exigem internet.
+
+## Referências de direção
+
+- [Awwwards · Storytelling](https://www.awwwards.com/websites/storytelling/) e [critérios de avaliação](https://www.awwwards.com/about-evaluation/) orientaram a passagem por capítulos e a revisão de leitura, navegação, criação e conteúdo.
+- [Venice Wedding Suite, DCL Studio](https://www.behance.net/gallery/248167821/Venice-Wedding-Suite) inspirou a unidade de papelaria entre selo, carta e lembrança. O sol gravado e os postais de Recife pertencem à linguagem deste convite.
+- [GSAP](https://github.com/greensock/GSAP) e [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) dão movimento às abas e à fotografia. O percurso horizontal é guiado pela rolagem nativa e o verso é uma dobra CSS.
 
 ## Publicação
 
@@ -32,51 +49,3 @@ O PDF de 100 × 150 mm está em `print/qr-album.pdf`. A versão com sangria de 3
 
 O SQL é uma base de integração. As funções de produção, o painel autenticado, o filme de casamento e a exportação compartilhada do álbum dependem da infraestrutura do evento.
 
-## Experiência cinematográfica 2.0
-
-O prólogo abre o envelope em camadas. A fotografia impressa cresce e assume o enquadramento da capa. A capa usa versões WebP próprias para retrato e paisagem, com um recorte sobre os nomes e luz e textura em primeiro plano. As fotos originais e as imagens do ensaio conceitual permanecem identificadas no álbum.
-
-A rolagem vertical conduz três cenas laterais. O retrato da última cena chega à colagem **Mais um pouquinho**. As lembranças formam um álbum vertical com páginas sobrepostas, e a foto do último quadro reaparece na abertura da cerimônia. Em alturas abaixo de 580 px, com movimento reduzido ou quando a biblioteca de animação está indisponível, a história aparece em uma sequência vertical.
-
-O controle da trilha permanece acessível enquanto a música toca. A confirmação recebe o selo depois da gravação local. A galeria amplia a foto a partir de sua miniatura e aceita setas, Escape e gesto horizontal.
-
-## Personalizar para outro casal
-
-| O que editar | Onde |
-| --- | --- |
-| Nomes, datas, fuso, local, traje, links e textos da programação | `js/config.js` e dados iniciais e metadados de `index.html` |
-| História a três cenas, interlúdio, texto da capa e despedida | Seções correspondentes em `index.html` |
-| Lembranças e presentes | `event.timeline` e `gifts` em `js/config.js` |
-| Arquivos, legendas e créditos do álbum do casal | `assets/` e a lista `photos` em `js/gallery.js` |
-| Foto da carta e da capa | Troque as duas fontes de `.letter-photo` e das duas fotos em `.hero-stage`. Use o mesmo par nos três lugares. |
-| Foto desfocada por trás do envelope | Elemento `.intro-photo` em `index.html` |
-| Recorte do casal e enquadramento | `.hero-couple` e consultas de mídia em `cinema.css`. Ajuste o polígono à foto de cada formato. |
-| Foto do evento e passagem a partir da última lembrança | Escolha o mesmo arquivo na última entrada de `event.timeline` e em `.ceremony-photo`. Faça o mesmo no último quadro da história e em `.memory-print`. |
-| Selo, fontes, cores e trilha | `assets/selo.svg`, `assets/fonts/`, variáveis de `style.css` e `cinema.css` e o áudio `#score` |
-| Página inicial do aplicativo e modo offline | `manifest.webmanifest` e lista de arquivos em `sw.js`. Incremente a versão do cache e atualize URLs versionadas ao publicar. |
-| QR, cartão impresso e prévia de compartilhamento | `print/gerar.py`, `assets/compartilhar.jpg` e metadados Open Graph de `index.html` |
-
-A abertura fica em `js/prologue.js`, a história lateral em `js/story.js`, os movimentos de rolagem em `js/cinema.js` e a galeria em `js/gallery.js`. Para outro evento, confirme horários e localização e use fotos e áudio autorizados antes de publicar. O modo memorial usa `event.postWedding`.
-
-## Verificações da versão 2.0
-
-- Chromium em 320, 360, 390, 430, 768, 1024 e 1440 px, sem transbordamento horizontal. A abertura, a volta às cenas com teclas, a mudança de orientação, a alternativa vertical e a capa sem GSAP foram verificadas. Em WebKit com perfil de iPhone 13, foram verificados abertura, história lateral e lightbox.
-- Confirmação com código inválido, limite de acompanhantes e gravação local. Foram verificados presentes e seus filtros, galeria por teclado e gesto, trilha, modo memorial, recados públicos e privados, envio de foto, moderação, reação, solicitação de remoção, exportação CSV, compartilhamento e acesso direto por âncora.
-- O manifesto, os arquivos de cache, a volta da carta ao recarregar e a leitura offline após a primeira visita foram verificados. Os QR Codes dos dois PDFs foram decodificados e apontam para o álbum publicado. As URLs geradas para Google Agenda, Maps e Waze foram conferidas. Os diálogos nativos de instalação, calendário e rota dependem do dispositivo e de conexão com os serviços.
-- Em três execuções de laboratório no Chromium, viewport 390 × 844, cache frio, CPU 4× mais lenta, latência de 150 ms, download de 1,5 Mb/s e mapa excluído da medição, o LCP mediano foi **1,14 s** (intervalo de 1,08 a 1,32 s) e o CLS foi **0,002**. A maior duração registrada nas interações amostradas foi **56 ms**. O INP de visitantes exige medição em produção.
-- As capturas desta versão estão em [desktop](preview/convite-1440.jpg) e [celular](preview/convite-390.jpg).
-
-## Referências de criação
-
-- [Susie & Jay](https://www.cssdesignawards.com/sites/susie-jay-a-journey-of-love/49520/) e [A Love Story in Motion](https://www.yassineamraoui.com/work/a-love-story-in-motion) orientaram o prólogo imersivo e a passagem em atos.
-- [Tonami & Ayano](https://cssdesignawards.com/sites/tonami-ayanos-wedding-invitation/50372/) orientou o uso da linha desenhada que atravessa os quadros.
-- [Adovasio](https://www.behance.net/gallery/239977801/Adovasio-Website) orientou o ritmo editorial dos enquadramentos.
-- [The Boat](https://distil.im/projects/the-boat) orientou as diferenças de velocidade entre as camadas e as pausas da narrativa.
-- O [portfólio de Luciano](https://lucianofvital.com.br/) e a [documentação do ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) serviram de base à rolagem lateral e às transições reversíveis.
-
-### Agenda, rotas e instalação
-
-O convite abre um evento pré-preenchido no Google Agenda. O convidado salva o evento e escolhe o lembrete no calendário. O site não dispara um despertador do sistema. As rotas do Google Maps e do Waze levam ao Ballroom Recife, na Rua Sant’Anna, 65, em Casa Forte. A data continua sendo a data demonstrativa do convite. A ação **Instalar convite** usa o prompt do navegador quando disponível e mostra o caminho do Safari no iPhone. Após o primeiro acesso com conexão, a PWA guarda a interface e seus arquivos principais localmente. O calendário e o mapa dependem de internet.
-
-- [Add to Calendar Button](https://github.com/add2cal/add-to-calendar-button) — referência de interoperabilidade de calendários.
-- [Ballroom Recife](https://www.ballroom.com.br/recife) — endereço do espaço.
