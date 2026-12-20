@@ -1,5 +1,5 @@
 // A narrativa continua montada por baixo das telas. As abas preservam rolagem e áudio.
-export function mountNavigation(event) {
+export function mountNavigation(event,openLetter) {
   const home = document.querySelector('#home');
   const screens = [...document.querySelectorAll('.screen')];
   const tabs = [...document.querySelectorAll('.dock a')];
@@ -56,7 +56,8 @@ export function mountNavigation(event) {
     } else {
       const target=home.querySelector('#'+CSS.escape(id)) || home;
       if (!resume && (!old || (!back && id!=='inicio'))) {
-        target.scrollIntoView({behavior:initial||back||!motion.matches?'instant':'smooth'});
+        if(id==='convite' && !initial && !back && motion.matches && openLetter)openLetter();
+        else target.scrollIntoView({behavior:initial||back||!motion.matches?'instant':'smooth'});
       }
       if (old && !initial) home.focus({preventScroll:true});
     }

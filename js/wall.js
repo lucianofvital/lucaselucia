@@ -1,5 +1,5 @@
 import {node, demo} from './demo.js';
-import {remote, examples} from './community.js?v=4';
+import {remote, examples} from './community.js?v=5';
 const q=s=>document.querySelector(s);
 const connected=Boolean(remote.url && remote.publishableKey.startsWith('sb_publishable_'));
 const exampleNotes=examples.map(([name,message],i)=>({name,message,id:'demo'+i,example:true}));
@@ -65,11 +65,12 @@ export function mountWall(){
     if(fetching||document.hidden)return;
     fetching=true;
     try{
-      const rows=connected ? await request() : (await demo.list('notes'))
+      let unavailable=false;
+      const rows=connected ? await request().catch(()=>{unavailable=true;return [];}) : (await demo.list('notes'))
         .filter(n=>!n.private && n.state==='approved').sort((a,b)=>(b.created||0)-(a.created||0));
       const approved=rows.filter(n=>typeof n.name==='string' && typeof n.message==='string');
       const next=connected && approved.length ? approved : [...approved,...exampleNotes];
-      state.textContent=connected?(approved.length?'Recados públicos aprovados pelos noivos.':'Seja o primeiro a deixar um carinho. Os recados abaixo são exemplos.'):'Demonstração neste navegador. Recados de exemplo estão identificados.';
+      state.textContent=unavailable?'Mural sem conexão. Mostrando apenas exemplos até reconectar.':connected?(approved.length?'Recados públicos aprovados pelos noivos.':'Seja o primeiro a deixar um carinho. Os recados abaixo são exemplos.'):'Demonstração neste navegador. Recados de exemplo estão identificados.';
       if(initialized && JSON.stringify(next)===JSON.stringify(notes))return;
       if(initialized && approved.length && !notes.some(n=>n.id===approved[0].id)){index=0;schedule(1400);}
       hide();initialized=true;notes=next;
@@ -91,7 +92,7 @@ export function mountWall(){
   }
   const explain=()=>{
     q('#note-mode').textContent=form.elements.private.checked?
-      'Este recado fica no painel demo deste navegador e não aparece nos balões. Use dados fictícios.':
+      'Este recado é salvo apenas neste navegador e não aparece nos balões. Use dados fictícios.':
       connected?'Depois da aprovação, seu nome e recado ficarão visíveis a qualquer pessoa com acesso ao convite. Evite dados pessoais.':
       'Demonstração local. Só os recados aprovados no painel deste navegador entram no mural e nos balões.';
   };
@@ -113,11 +114,9 @@ export function mountWall(){
       if(connected&&!isPrivate)await request(text);
       else await demo.put('notes',{...text,id:crypto.randomUUID(),private:isPrivate,state:'pending',created:Date.now()});
       form.reset(); explain();
-      status.textContent=isPrivate?'Guardado apenas no painel deste navegador.':connected?'Recebido para aprovação. Obrigado pelo carinho!':'Salvo para aprovação no painel demo deste navegador.';
-      if(!connected&&!isPrivate){
-        const admin=node('a','Abrir painel demo','under');admin.href='admin.html#notes';status.append(document.createElement('br'),admin);
-      }
-    }catch{status.textContent='Não foi possível salvar. Sua mensagem continua aqui para tentar novamente.';}
+      status.textContent=isPrivate?'Guardado apenas neste navegador.':connected?'Recebido para aprovação. Obrigado pelo carinho!':'Salvo para aprovação neste navegador.';
+
+    }catch{status.textContent='Não foi possível confirmar o envio. Confira a conexão. Sua mensagem continua aqui.';}
     finally{for(const input of form.elements)input.disabled=false;}
   };
   refresh();schedule(14000);

@@ -1,4 +1,4 @@
-import { event,demoInvites } from './config.js?v=4';
+import { event,demoInvites } from './config.js?v=5';
 import { demo, node, loadError } from './demo.js';
 const one = selector => document.querySelector(selector);
 const rsvp = one('#rsvp');

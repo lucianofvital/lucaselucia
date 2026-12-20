@@ -1,13 +1,13 @@
-import './gifts.js?v=4';
-import { mountNavigation } from './navigation.js?v=4';
-import { mountWall } from './wall.js?v=4';
-import './participar.js?v=4';
-import './album.js?v=4';
-import { connectEventLinks, setupInstall } from './integrations.js?v=4';
-import { mountStory } from './story.js?v=4';
-import { mountCinema } from './cinema.js?v=4';
+import './gifts.js?v=5';
+import { mountNavigation } from './navigation.js?v=5';
+import { mountWall } from './wall.js?v=5';
+import './participar.js?v=5';
+import './album.js?v=5';
+import { connectEventLinks, setupInstall } from './integrations.js?v=5';
+import { mountStory } from './story.js?v=5';
+import { mountCinema } from './cinema.js?v=5';
 import { mountGallery } from './gallery.js';
-import { event } from './config.js?v=4';
+import { event } from './config.js?v=5';
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 for (const group of ['date','city','venue','attire','deadline']) {
@@ -51,9 +51,9 @@ window.addEventListener('scroll',queue,{passive:true});
 window.addEventListener('resize',queue);
 window.addEventListener('pageshow',queue);
 movement.addEventListener('change',queue);
-mountCinema();
+const openLetter=mountCinema();
 mountWall();
-mountNavigation(event);
+mountNavigation(event,openLetter);
 render();
 const digits = all('#count b');
 function tick() {
@@ -68,11 +68,3 @@ function tick() {
   }
 }
 tick(); setInterval(tick, 1000);
-one('#share').onclick = async () => {
-  const status = one('#share-status');
-  try {
-    if (navigator.share) await navigator.share({title:event.couple,url:event.url});
-    else {await navigator.clipboard.writeText(event.url);status.textContent='Link copiado.';}
-  } catch (error) { if (error.name !== 'AbortError') status.textContent = event.url; }
-};
-

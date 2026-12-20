@@ -1,4 +1,5 @@
-import {gifts} from './config.js?v=4';
+import {remote} from './community.js?v=5';
+import {gifts} from './config.js?v=5';
 import {node,button} from './demo.js';
 const q = selector=>document.querySelector(selector);
 const list=q('#gifts'), filters=q('#gift-filters'), dialog=q('#gift-dialog');
@@ -33,6 +34,7 @@ function detail(i){
   q('#gift-value').textContent=price(value);
   q('#save-gift').textContent=favs.has(i)?'Remover dos salvos':'Salvar nos favoritos';
   dialog.showModal();
+  showPix();
 }
 q('#save-gift').onclick=()=>{toggle(picked);dialog.close();(list.querySelector('[data-item="'+picked+'"]')||q('#saved')).focus({preventScroll:true});};
 q('#saved').onclick=()=>{onlySaved=!onlySaved;category='Todos';draw();};
@@ -67,3 +69,50 @@ function draw(){
 }
 filters.append(...categories.map(type=>button(type,()=>{category=type;draw();})));
 draw();
+
+// Uma consulta nova por abertura. A chave não faz parte do pacote offline.
+let lookup;
+const pixBox=q('#pix-details'),info=q('#pix-info'),field=q('#pix-key');
+function resetPix(){
+  lookup?.abort();
+  pixBox.hidden=true;
+  field.value='';
+  q('#pix-owner').textContent='';
+  info.textContent='';
+}
+dialog.addEventListener('close',resetPix);
+async function showPix(){
+  resetPix();
+  const request=new AbortController();
+  lookup=request;
+  const timer=setTimeout(()=>request.abort(),8500);
+  info.textContent='Consultando formas de presentear…';
+  try{
+    const result=await fetch(remote.url+'/rest/v1/convite_pix?select=chave,recebedor&ativo=is.true&limit=1',{
+      headers:{apikey:remote.publishableKey},cache:'no-store',credentials:'omit',signal:request.signal
+    });
+    if(!result.ok)throw Error();
+    const [pix]=await result.json();
+    if(!dialog.open||request!==lookup)return;
+    if(!pix?.chave || !pix.recebedor){info.textContent='Os noivos ainda não disponibilizaram uma chave Pix.';return;}
+    q('#pix-owner').textContent=pix.recebedor;
+    field.value=pix.chave;
+    info.textContent='';
+    pixBox.hidden=false;
+  }catch{
+    if(dialog.open && request===lookup)info.textContent='Pix indisponível agora. Confira a conexão e abra o presente novamente.';
+  }finally{clearTimeout(timer);}
+}
+q('#copy-pix').onclick=async()=>{
+  if(!field.value)return;
+  try{
+    await navigator.clipboard.writeText(field.value);
+    info.textContent='Chave copiada. O pagamento é feito no app do seu banco.';
+  }catch{
+    field.focus();field.select();field.setSelectionRange(0,field.value.length);
+    info.textContent='Selecione e copie a chave acima.';
+  }
+};
+document.addEventListener('visibilitychange',()=>{
+  if(dialog.open && !document.hidden)showPix();
+});

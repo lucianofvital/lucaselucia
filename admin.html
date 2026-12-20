@@ -1,8 +1,72 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel demo · Lucas &amp; Lúcia</title><link rel="icon" href="assets/selo.svg"><link rel="stylesheet" href="style.css"><meta name="robots" content="noindex"><script type="module" src="js/admin.js"></script></head><body>
-<header class="top"><a class="brand" href="./"><img src="assets/selo.svg" width="40" height="40" alt="">Lucas &amp; Lúcia</a><a class="nav-cta" href="./">Voltar ao convite</a></header>
-<main><div class="subhead"><section class="section"><p class="eyebrow">Demonstração local</p><h1>Painel dos noivos</h1><p>Use dados fictícios. Este painel mostra o conteúdo salvo neste navegador.</p></section></div>
-<section class="section"><h2>Confirmações</h2><p id="metrics"></p><button id="csv" class="button">Exportar confirmações CSV</button><div class="admin-list" id="confirmations"></div></section>
-<section class="section"><h2>Fotografias</h2><p id="photo-count"></p><div class="admin-list" id="photos"></div></section>
-<section class="section"><h2>Recados</h2><p id="note-count"></p><div class="admin-list" id="notes"></div></section>
-<p class="section" id="admin-status" role="status"></p>
-</main></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://kkbfkbnwyxkxyolekvfg.supabase.co; object-src 'none'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Painel dos noivos · Lucas &amp; Lúcia</title>
+<link rel="icon" href="assets/selo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="painel.css?v=5">
+<script type="module" src="js/admin.js?v=5"></script>
+</head>
+<body>
+<header><a href="./" class="monogram" aria-label="Voltar ao convite">L<i>&amp;</i>L</a>
+<a href="./">Ver convite</a><button id="logout" hidden>Sair</button></header>
+<main>
+<section id="access">
+  <div class="cover"><div><span>18 · 09 · 2027</span><h1>Lucas <i>&amp; Lúcia</i></h1></div></div>
+  <form id="login" method="post">
+    <img src="assets/selo.svg" width="58" height="58" alt="">
+    <h2>Painel dos <i>noivos</i></h2><p>Entre com a conta autorizada para este convite.</p>
+    <label>E-mail<input type="email" required autocomplete="username" name="email"></label>
+    <label>Senha<input type="password" required autocomplete="current-password" name="password" maxlength="256"></label>
+    <button type="submit" class="primary">Entrar</button>
+    <p role="status" id="login-status"></p>
+    <small>Guarde este endereço nos favoritos para voltar ao painel.</small>
+  </form>
+</section>
+<div id="dashboard" hidden>
+<div class="welcome"><div><small>Lucas &amp; Lúcia</small><h1>Painel dos <i>noivos</i></h1></div><button id="reload">Atualizar</button></div>
+<nav aria-label="Painel dos noivos">
+  <button data-tab="mural" aria-current="page">Mural</button>
+  <button data-tab="pix">Pix</button>
+  <button data-tab="guests">Presenças</button>
+  <button data-tab="pictures">Fotos</button>
+  <button data-tab="account">Minha conta</button>
+</nav>
+<p role="status" id="admin-status"></p>
+<section id="mural">
+  <h2>Recados do <i>convite</i></h2>
+  <p>Apenas os aprovados aparecem no mural e nos balões de todos os convidados.</p>
+  <div class="actions"><button id="pending" aria-pressed="true">Aguardando</button><button id="published" aria-pressed="false">Publicados</button></div>
+  <div id="inbox" class="entries"></div><button id="more" hidden>Carregar mais</button>
+  <details><summary id="note-count">Recados locais</summary><p>Demonstração neste navegador. Os recados privados ficam fora do mural.</p><div id="notes" class="entries"></div></details>
+</section>
+<section id="pix" hidden>
+  <h2>Presentes por <i>Pix</i></h2>
+  <form id="pix-form">
+    <p>Prefira uma chave aleatória. Ao publicar, qualquer pessoa com o link poderá ver a chave e o nome do recebedor.</p>
+    <label>Nome do recebedor no banco<input name="recebedor" maxlength="100" autocomplete="off"></label>
+    <label>Chave Pix<input name="chave" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <label class="check"><input name="ativo" type="checkbox"> Publicar a chave em todos os presentes</label>
+    <button class="primary" type="submit">Salvar alterações</button>
+    <p role="status"></p>
+  </form>
+</section>
+<section id="guests" hidden><h2>Presenças</h2><p>Demonstração neste navegador.</p><p id="metrics"></p><button id="csv">Exportar CSV</button><div id="confirmations" class="entries"></div></section>
+<section id="pictures" hidden><h2>Fotografias</h2><p>Demonstração neste navegador.</p><p id="photo-count"></p><div id="photos" class="entries"></div></section>
+<section id="account" hidden>
+  <h2>Minha <i>conta</i></h2>
+  <form id="password-form" method="post">
+    <p id="identity"></p>
+    <label>Senha atual<input type="password" name="old" required autocomplete="current-password"></label>
+    <label>Nova senha, com pelo menos 14 caracteres<input type="password" name="fresh" required minlength="14" maxlength="128" autocomplete="new-password"></label>
+    <label>Repita a nova senha<input type="password" name="repeat" required autocomplete="new-password"></label>
+    <button class="primary">Alterar senha</button><p role="status"></p>
+  </form>
+</section>
+</div></main>
+</body></html>
